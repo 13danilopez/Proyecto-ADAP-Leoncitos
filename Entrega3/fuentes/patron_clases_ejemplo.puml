@@ -1,0 +1,14 @@
+@startuml
+' Ejemplo ficticio Strategy; no presupone requisitos de Turbine.
+class GeneradorInforme {
+  +generar(datos: Datos): Informe
+}
+interface FormatoInforme {
+  +convertir(datos: Datos): Informe
+}
+class FormatoPDF
+class FormatoCSV
+GeneradorInforme --> FormatoInforme : delega
+FormatoPDF ..|> FormatoInforme
+FormatoCSV ..|> FormatoInforme
+@enduml

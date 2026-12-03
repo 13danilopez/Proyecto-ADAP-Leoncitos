@@ -1,0 +1,10 @@
+@startuml
+' Ejemplo ficticio; sustituir por pantallas y acciones reales.
+state "UI-01: Listado" as Listado
+state "UI-02: Edición" as Edicion
+[*] --> Listado
+Listado --> Edicion : Seleccionar elemento
+Edicion --> Listado : Guardar [datos válidos]
+Edicion --> Edicion : Guardar [datos inválidos] / mostrar error
+Edicion --> Listado : Cancelar
+@enduml

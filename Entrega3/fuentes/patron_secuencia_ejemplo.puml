@@ -1,0 +1,9 @@
+@startuml
+actor Usuario
+participant "generador:GeneradorInforme" as G
+participant "formato:FormatoPDF" as F
+Usuario -> G : generar(datos)
+G -> F : convertir(datos)
+F --> G : informe
+G --> Usuario : informe
+@enduml
