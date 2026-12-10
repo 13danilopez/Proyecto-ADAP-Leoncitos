@@ -1,45 +1,47 @@
 @startuml diagrama_despliegue
-' Diagrama de despliegue - App de facturas
+' Diagrama de despliegue - App de facturas (revisado)
 
 skinparam shadowing false
 skinparam defaultTextAlignment center
-skinparam nodesep 260
-skinparam ranksep 170
+skinparam nodesep 220
+skinparam ranksep 150
 skinparam linetype ortho
 
-node "Web_Cliente_Browser" as browser {
+node "Web_Cliente_Browser" <<device>> as browser {
   artifact "Facturas_Cliente_Bundle" as bundle
 }
 
-node "Web_Servidor_Host" as host {
-  node "Contenedor Docker" as docker {
-    artifact "Frontend Build_Estatico" as frontend
-    artifact "API Backend" as api
+node "Web_Servidor_Host" <<executionEnvironment>> as host {
+  node "Contenedor_Frontend" <<Docker Container>> as docker_fe {
+    artifact "Frontend_Build_Estatico" as frontend
+  }
+  node "Contenedor_API" <<Docker Container>> as docker_api {
+    artifact "API_Backend" as api
   }
 }
 
-node "Host Base Datos" as dbhost {
-  artifact "SQL Base de Datos" as db
+node "Host_Base_Datos" <<executionEnvironment>> as dbhost {
+  artifact "SQL_Base_de_Datos" as db
 }
 
-node "Pasarela Pago (externo)" as pasarela {
+node "Pasarela_Pago (externo)" <<externalSystem>> as pasarela {
   artifact "Validador_Pago" as validador
 }
 
 ' --- Caminos de comunicación (la flecha indica quién inicia) ---
-bundle -down-> frontend   : «HTTPS»\nestático
-bundle "«HTTPS» JSON :443" -down-> api
-api    -down-> db         : «TCP/IP»\n:5432 SQL
-bundle -left-> validador  : «SDK Pasarela»
-api    -left-> validador  : «HTTPS» TLS 1.2+
-validador -right-> "«HTTPS» confirmación (webhook)" api
+bundle -down-> frontend  : «HTTPS :443»\nactivos estáticos
+bundle -down-> api       : «HTTPS :443»\nAPI REST / JSON
+api    -down-> db        : «TCP/IP :5432»\nSQL
+api    -left-> validador : «HTTPS TLS 1.2+»\nsolicitud / verificación
+validador -right-> api   : «HTTPS TLS 1.2+»\nwebhook confirmación
 
-' Coloca la pasarela a la izquierda del servidor
+' Posición relativa
 pasarela -[hidden]right- host
 
 legend bottom
-  El cliente solicita por HTTPS; el servidor le envía los archivos
-  estáticos y, a partir de ahí, el cliente se comunica con la API.
+  El navegador obtiene el bundle estático desde Contenedor_Frontend (HTTPS)
+  y se comunica únicamente con Contenedor_API. Toda integración con la
+  pasarela externa y la base de datos queda centralizada en API_Backend.
 endlegend
 
 @enduml
