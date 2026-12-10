@@ -1,8 +1,14 @@
 # Diseño de la interfaz gráfica
-**Equipo:** [nombre] · **Versión:** [versión]
+**Equipo:** [Leoncitos] · **Versión:** [versión]
 
 ## 1. Contexto de uso
 [Actores, objetivos, dispositivos y entorno de uso; referenciar requisitos y casos de uso existentes.]
+
+Actores: Lector, Administrador, SuperArministrador
+Dispositivos: Ordenador, móvil, tablet
+Entorno de uso: La aplicación está dirigida a un personal administrativo en un entorno laboral  sea en oficina o fuera de ella ya que se pidió la posibilidad de un uso multiplataforma para, en caso de estar viajando poder usar la APP de manera rápida, sencilla e intuitiva para checkeos o acciones rápidas [BR-02, BR-03,
+
+
 
 ## 2. Catálogo de pantallas
 | ID | Pantalla | Actor | Caso(s) de uso | Objetivo | Boceto |
