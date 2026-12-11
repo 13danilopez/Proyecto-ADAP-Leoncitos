@@ -1,10 +1,9 @@
-# Informe Scrum · Entrega 2
+# Informe Scrum · Entrega 3
 
-> Ejemplo ficticio **mínimo**: sustituir todos los datos y añadir evidencias reales.
 
 ## Identificación del equipo
 
-| Luis San Juan          | Miembro del equipo |
+|NOMBRE Y APELLIDO       | ROL				  |
 | ---------------------- | ------------------ |
 | Daniel Delgado         | Scrum Máster       |
 | Wail Amchi El Haskouri | Product Owner      |
@@ -12,29 +11,29 @@
 | Daniel López           | Miembro del equipo |
 | Jesús García           | Miembro del equipo |
 | Fernando Montero       | Miembro del equipo |
+| Luis San Juan          | Miembro del equipo |
 
 ## Reuniones del periodo
 
 | Fecha      | Inicio | Duración            | Participantes                                                        | Temas y acuerdos                                                                                                                                                                                                                         |
 | ---------- | ------ | ------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 10/12/2026 | 8:45   | 1 hora y 45 minutos | - Luis<br>- Daniel D.<br>- Jesús | Visualización del contenido a realizar en esta entrega 3, organización con el tiempo limitado de la actividades a realizar y corrección de la enntrega 2.                                                                      |
-                                                                                                                                             |
- 
+| 10/12/2026 | 8:45   | 1 hora y 45 minutos | - Luis<br>- Daniel D.<br>- Jesús | Visualización del contenido a realizar en esta entrega 3, organización con el tiempo y miembros disponibles limitados de la actividades a realizar y corrección de la entrega 2.                                                                      |
+| 11/12/2026 | 13:00  | 20 minutos | - Luis<br>- Daniel D.<br>- Jesús<br>- José Javier<br>-Daniel L.<br>- Wail  | Una vez empezada y casi terminada la corrección de la entrega 2 organizamos las tareas específicas para cada miembro en esta entrega 3.|
+
 ## Estado del product backlog y Sprint backlog
 
-**Tablero:** [sustituir por URL real](https://example.org/REEMPLAZAR).
+**Tablero:** https://trello.com/b/I2x1Sr53/entrega3-leoncitos-sprint-planning
 
-Añadir **capturas reales legibles** del estado del tablero en Sprint Planning y Sprint Retrospective. Copiar las imágenes a `entrega2/evidencias/` y enlazarlas así (descomentar con archivos existentes):
 
 #### Estado del tablero en el Sprint Planning
 
 | Estado                               | Tareas                                                                                                                                                                                 |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tareas pendientes de la Entrega      | - Actualizar infrome Scrum de la Entrega 3.<br>- Corrección de la Entrega 2.<br>- Realización del diseño de interfaz.<br>- Patrones de diseño.                                |
-| Tareas omitidas del Sprint actual    | - Diagrama de secuencia.<br>- Sintetización de conclusiones y referencias.                                                                                                             |
+| Tareas pendientes de la Entrega      | - Actualizar infrome Scrum de la Entrega 3.<br>- Corrección de la Entrega 2.<br>- Realización del diseño de interfaz.<br>- Patrones de diseño. <br>- Manual de diseño.                               |
+| Tareas omitidas del Sprint actual    | - Manual de ususario.<br>- Patrones de diseño.                                                                                                             |
 | En progreso                          | - Informe Scrum según se van completando reuniones.<br>- Diseño de interfaz                                                                                                                    |
-| En revisión                          | ...                                                                                                                                                                                    |
-| Completado                           | ...                                                                                                                                                                                    |
+| En revisión                          |  - Actualización de los diagramas de secuencia.<br>- Repaso general del informe de feedback                                                                                                                                                                  |
+| Completado                           | - Planificación del Scrum.<br>-Implementación de las sugerencias de la presentacion de pósters                                                                                                                                                                                             |
 
 #### Estado del tablero en la Sprint Retrospective
 
@@ -48,22 +47,22 @@ Añadir **capturas reales legibles** del estado del tablero en Sprint Planning y
 
 | Tarea                                                  | Responsable       | Milestone             | Prioridad | Etiqueta     | Descripción / estado                                                            |
 | ------------------------------------------------------ | ----------------- | --------------------- | --------- | ------------ | ------------------------------------------------------------------------------- |
-| Especificación de casos de uso                         | Daniel L. y Wail  | Entrega 1 actualizada | Alta      | casos de uso | Añadir casos de uso que faltaron en la 1a entrega                               |
-| Actualización de requisitos                            | Jesús y Daniel L. | Entrega 1 actualizada | Alta      | requisitos   | Actualizar requisitos en función de los informes de feedback tras la 1a entrega |
-| Informe Scrum                                          | Luis              | Entrega 2             | Media     | scrum        | Mantener actualizado el informe Scrum de esta entrega                           |
-| Diagrama de arquitectura                               | Daniel D.         | Entrega 2             | Media     | diagramas    | Elaborar diagrama de arquitectura y documentarlo                                |
-| Diagramas de clase                                     | Wail y Jesús      | Entrega 2             | Media     | diagramas    | Elaborar diagrama de clases y documentarlo                                      |
-| Diagramas de secuencia (1-5)                           | Luis              | Entrega 2             | Media     | diagramas    | Elaborar diagramas de secuencias 1 a 5 y documentarlos                          |
-| Diagramas de secuencia (6-10)                          | José              | Entrega 2             | Media     | diagramas    | Elaborar diagramas de secuencias 6 a 10 y documentarlos                         |
-| Diagrama E/R                                           | Jesús             | Entrega 2             | Media     | diagramas    | Elaborar diagramas entidad-relación y documentarlo                              |
-| Restructuración y mantenimiento del repositorio GitHub | Daniel L.         | Entrega 2             | Media     | repositorio  | Restructurar el repo según la plantilla proporcionada para la 2da entrega       |
+| Correción del informe scrum de la entrega 2            | Luis y Daniel D.   | Entrega 2 actualizada | Alta      | Plantilla   | Habia que corregir datos faltantes en el informe Scrum y revisar anotaciones del profesorado                       |
+| Actualización del diagrama de clase	                 | Wail			     | Entrega 2 actualizada | Alta      | diagramas    | Corrección de ciertos apartados del diagrama de clase |
+| Actualizar diagrmas de secuencia                       | Luis              | Entrega 2 actualizada | Alta      | diagramas    | Con la modificación del diagrama de clase hay darle consistencia a todo y corregir los diagramas de secuencia.                   	 |
+| ...                             						 | Daniel D.         | Entrega 2             | Media     | diagramas    | Elaborar diagrama de arquitectura y documentarlo                                |
+| ...                                    				 | Wail y Jesús      | Entrega 2             | Media     | diagramas    | Elaborar diagrama de clases y documentarlo                                      |
+| ...                           						 | Luis              | Entrega 2             | Media     | diagramas    | Elaborar diagramas de secuencias 1 a 5 y documentarlos                          |
+| ...                        							 | José              | Entrega 2             | Media     | diagramas    | Elaborar diagramas de secuencias 6 a 10 y documentarlos                         |
+| ...                                          			 | Jesús             | Entrega 2             | Media     | diagramas    | Elaborar diagramas entidad-relación y documentarlo                              |
+| ...													 | Daniel L.         | Entrega 2             | Media     | repositorio  | Restructurar el repo según la plantilla proporcionada para la 2da entrega       |
 
 ## Problemas y riesgos
 
 | Sprint   | Problema/riesgo                                                               | Impacto                               | Medida aplicada                                                 | Estado                              |
 | -------- | ----------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------- | ----------------------------------- |
-| Sprint 1 | Actualización de requisitos                                                   | Retraso en tareas de Entrega 2        | Repaso del feedback proporcionado                               | Terminado                           |
-| Sprint 1 | Especificaciones de casos de uso                                              | Retraso en tareas de Entrega 2        | Realización de las especificaciones                             | Terminado                           |
+| Sprint 1 | Correción de errores en la anterior entrega.                                  | Retraso en tareas de Entrega 3         | Organización y realización rápida de las correcciones para seguir con la entrega 3.                              | Terminado                           |
+| Sprint 2 | Organización de las tareas para la entrega 3.                                  | Falta de entendimiento del grupo       | Lamada grupal de 20 minutos para organizar todo y que quede claro el rol de cada miembro en esta entrega                            | Terminado                           |
 | Sprint 2 | Diagramas de secuencia en formato `.mdj` (`.puml` requerido)                  | Requisito necesario para la Entrega 2 | Pudimos pasarlos a PlantUML empleando extensiones y ayuda de IA | Terminado                           |
 | Sprint 2 | Confusión sobre qué evidencias presentar exactamente en `Entrega2/evidencias` | Duda no resuelta para la Entrega 2    | Presentar capturas de commits y branches de GitKraken y GitHub  | Confirmación pendiente del profesor |
 
