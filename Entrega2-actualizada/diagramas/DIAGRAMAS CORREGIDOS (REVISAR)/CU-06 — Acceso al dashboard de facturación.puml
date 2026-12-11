@@ -1,0 +1,22 @@
+@startuml
+title CU-06 — Acceso al dashboard de facturación
+
+actor "Usuario (Admin / SuperAdmin / Lector)"
+participant "LeoncitosManager"
+participant "ObjUsuario : Usuario"
+participant "LogActividad"
+
+"Usuario (Admin / SuperAdmin / Lector)" -> "LeoncitosManager" : generarReporteDashboard()
+"LeoncitosManager" -> "ObjUsuario : Usuario" : puedeAccederDashboard()
+
+alt Control de acceso [Administrador o SuperAdministrador]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : true
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Usuario (Admin / SuperAdmin / Lector)" : mostrarReporteFinanciero()
+else Control de acceso [Lector]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Usuario (Admin / SuperAdmin / Lector)" : accesoDenegado()
+end
+
+@enduml

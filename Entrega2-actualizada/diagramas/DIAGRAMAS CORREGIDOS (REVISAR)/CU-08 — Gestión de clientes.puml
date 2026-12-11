@@ -1,0 +1,50 @@
+@startuml
+title CU-08 — Gestión de clientes
+
+actor "Personal autorizado (Admin / SuperAdmin)"
+participant "LeoncitosManager"
+participant "ObjUsuario : Usuario"
+participant "clienteExistente : Cliente"
+participant "nuevoCliente : Cliente"
+participant "NotificacionInterna"
+participant "LogActividad"
+
+"Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : listarClientes()
+"LeoncitosManager" -> "ObjUsuario : Usuario" : puedeGestionarClientes()
+
+alt Sin permiso [False]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarError("Acceso denegado")
+else Con permiso [True]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : true
+
+    alt Tipo de gestión de clientes [Editar / Pausar / Dar de baja cliente]
+        "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarListadoClientes()
+        "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : modificarCliente() / darBajaCliente()
+        opt Gestión de contactos [Gestionar contactos]
+            "LeoncitosManager" -> "clienteExistente : Cliente" : añadirContacto() / quitarContacto()
+        end
+    else [Crear cliente manual]
+        "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : darAltaCliente(datos)
+        "LeoncitosManager" -> "nuevoCliente : Cliente" : actualizarPreferencias()
+    else [Importar por CSV]
+        "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : importarClientesCSV(archivo)
+        alt Validación del archivo CSV [Formato CSV inválido]
+            "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarError("Formato CSV incorrecto")
+        else [Formato CSV válido]
+            "LeoncitosManager" -> "LeoncitosManager" : darAltaCliente()
+        end
+    end
+
+    alt Resultado del guardado [Error al guardar en BD]
+        "LeoncitosManager" -> "NotificacionInterna" : crear()
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarError("Operación cancelada")
+    else [Guardado correcto]
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : confirmarGuardado()
+    end
+end
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+title CU-01 — Autenticación de usuario
+
+actor "Usuario"
+participant "LeoncitosManager"
+participant "Usuario" as ObjUsuario
+participant "LogActividad"
+
+"Usuario" -> "LeoncitosManager" : solicitarInicioSesion()
+"LeoncitosManager" --> "Usuario" : mostrarCampos(email, contrasena)
+"Usuario" -> "LeoncitosManager" : iniciarSesion(email, contrasena)
+"LeoncitosManager" -> ObjUsuario : autenticar()
+
+alt Credenciales válidas y dominio TurbineH [True]
+    ObjUsuario --> "LeoncitosManager" : true
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Usuario" : concederAcceso()
+else Credenciales incorrectas o usuario no registrado [False]
+    ObjUsuario --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Usuario" : mostrarError("Usuario o contraseña incorrectos")
+end
+
+@enduml

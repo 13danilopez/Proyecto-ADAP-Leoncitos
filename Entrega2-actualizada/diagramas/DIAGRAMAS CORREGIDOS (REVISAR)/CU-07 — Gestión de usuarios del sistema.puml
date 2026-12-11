@@ -1,0 +1,45 @@
+@startuml
+title CU-07 — Gestión de usuarios del sistema
+
+actor "Personal autorizado (Admin / SuperAdmin)"
+participant "LeoncitosManager"
+participant "ObjUsuario : Usuario"
+participant "nuevoUsuario : Usuario"
+participant "NotificacionInterna"
+participant "LogActividad"
+
+"Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : listarUsuarios()
+"LeoncitosManager" -> "ObjUsuario : Usuario" : puedeGestionarUsuarios()
+
+alt Sin permiso [False]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarError("Acceso denegado")
+else Con permiso [True]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : true
+
+    alt Tipo de gestión de usuarios [Crear nuevo usuario]
+        "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : darAltaUsuario(email, pass, rol)
+        "LeoncitosManager" -> "nuevoUsuario : Usuario" : autenticar()
+        opt Asignación de clientes [Asignar Clientes]
+            "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : asignarClientes(usuario, listaClientes)
+        end
+    else [Editar / Dar de baja usuario existente]
+        "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarListadoUsuarios()
+        "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : modificarUsuario(usuario, nuevosDatos)
+        opt Dar de baja usuario
+            "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : darBajaUsuario(usuario)
+        end
+    end
+
+    alt Resultado del guardado [Error al guardar en BD]
+        "LeoncitosManager" -> "NotificacionInterna" : crear()
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarError("Operación cancelada")
+    else [Guardado correcto]
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : confirmarOperacion()
+    end
+end
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title CU-09 — Consulta de historial de modificaciones
+
+actor "Personal autorizado (Admin / SuperAdmin)"
+participant "LeoncitosManager"
+participant "ObjUsuario : Usuario"
+participant "LogActividad"
+
+"Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : consultarHistorialModificaciones()
+"LeoncitosManager" -> "ObjUsuario : Usuario" : puedeConsultarHistorial()
+
+alt Sin permiso [False]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarError("Acceso denegado")
+else Con permiso [True]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : true
+    "LeoncitosManager" -> "LogActividad" : getLog()
+    "LogActividad" --> "LeoncitosManager" : listaLogs
+    "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarLogsCronologicos()
+
+    opt Filtrado del historial [Filtrar por usuario y fechas]
+        "Personal autorizado (Admin / SuperAdmin)" -> "LeoncitosManager" : filtrarLogs(usuario, rangoFechas)
+        "LeoncitosManager" --> "Personal autorizado (Admin / SuperAdmin)" : mostrarLogsFiltrados()
+    end
+
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+end
+
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+title CU-02 — Consulta del historial de facturas
+
+actor "Usuario"
+participant "LeoncitosManager"
+participant "ObjUsuario : Usuario"
+participant "Factura"
+participant "Entidad Bancaria"
+participant "NotificacionInterna"
+participant "LogActividad"
+
+"Usuario" -> "LeoncitosManager" : consultarHistorialFacturas(cliente)
+"LeoncitosManager" -> "ObjUsuario : Usuario" : puedeConsultarHistorial()
+
+alt Sin permiso [False]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Usuario" : mostrarError("Acceso denegado")
+else Con permiso [True]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : true
+
+    alt Error en consulta / cliente o historial no encontrado
+        "LeoncitosManager" -> "NotificacionInterna" : crear()
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "Usuario" : mostrarError("Error en consulta / historial vacío")
+    else Consulta correcta
+        "LeoncitosManager" --> "Usuario" : mostrarListadoFacturas()
+
+        opt Filtrar facturas [FA-3]
+            "Usuario" -> "LeoncitosManager" : filtrarFacturas(estado, tipo, fecha)
+            "LeoncitosManager" --> "Usuario" : mostrarFacturasFiltradas()
+        end
+
+        "Usuario" -> "LeoncitosManager" : seleccionarFactura(factura)
+
+        opt Descargar PDF [FA-2]
+            "Usuario" -> "LeoncitosManager" : descargarPDF(factura)
+            "LeoncitosManager" --> "Usuario" : archivoPDF
+        end
+
+        opt Comprobar estado de pago [FA-4]
+            "Usuario" -> "LeoncitosManager" : consultarEstadoPago(factura)
+            "LeoncitosManager" -> "Entidad Bancaria" : consultarPago()
+            "Entidad Bancaria" --> "LeoncitosManager" : estadoPago
+            "LeoncitosManager" -> "Factura" : getEstado()
+            "Factura" --> "LeoncitosManager" : estadoFactura
+            "LeoncitosManager" --> "Usuario" : mostrarEstadoPago()
+        end
+
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    end
+end
+
+@enduml

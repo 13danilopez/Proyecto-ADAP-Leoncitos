@@ -1,0 +1,49 @@
+@startuml
+title CU-03 — Generación de facturas
+
+actor "Usuario"
+participant "LeoncitosManager"
+participant "ObjUsuario : Usuario"
+participant "Factura"
+participant "NotificacionInterna"
+participant "Sistema Notificaciones"
+participant "LogActividad"
+
+"Usuario" -> "LeoncitosManager" : abrirGeneradorFactura(cliente)
+"LeoncitosManager" -> "ObjUsuario : Usuario" : puedeAccederACliente(cliente)
+
+alt Sin acceso o sin permiso [False]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "Usuario" : mostrarError("Acceso denegado")
+else Con permiso [True]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : true
+    "LeoncitosManager" --> "Usuario" : mostrarFormulario(datosCliente)
+
+    opt Edición / borrador o factura rectificativa [FA-1 / FA-2]
+        "Usuario" -> "LeoncitosManager" : generarFacturas()
+        "LeoncitosManager" -> "Factura" : guardarBorrador()
+    end
+
+    "Usuario" -> "LeoncitosManager" : emitirFactura()
+    "LeoncitosManager" -> "Factura" : reqAprobacion()
+
+    opt Requiere aprobación previa
+        "Factura" --> "LeoncitosManager" : true
+        "LeoncitosManager" -> "NotificacionInterna" : crear()
+        "LeoncitosManager" -> "Factura" : isAprobada()
+    end
+
+    alt Error al guardar / emitir factura [FE-1]
+        "LeoncitosManager" -> "NotificacionInterna" : crear()
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "Usuario" : mostrarError("Emisión cancelada")
+    else Emisión correcta
+        "LeoncitosManager" -> "Factura" : emitir()
+        "LeoncitosManager" -> "Sistema Notificaciones" : enviarNotificacionesCobro()
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "Usuario" : confirmarEmision()
+    end
+end
+
+@enduml
