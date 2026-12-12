@@ -211,6 +211,7 @@ class ConfiguracionGlobal {
   + cambiarIdioma()
   + aplicarCambios()
   + aplicarPlazosNuevos()
+  + restaurarConfiguracionOriginal()
   + restaurarValoresPredeterminados()
 }
 
