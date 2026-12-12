@@ -207,12 +207,14 @@ class ConfiguracionGlobal {
   - formatoSerieFactura: String
   - retencionDatosAnios: int = 5
   - idiomaPrincipal: Idioma
-  + getInstance()
+  - {static} instancia: ConfiguracionGlobal
+  + {static} getInstance(): ConfiguracionGlobal
   + cambiarIdioma()
   + aplicarCambios()
   + aplicarPlazosNuevos()
   + restaurarConfiguracionOriginal()
   + restaurarValoresPredeterminados()
+  - ConfiguracionGlobal()
 }
 
 class LogActividad {
