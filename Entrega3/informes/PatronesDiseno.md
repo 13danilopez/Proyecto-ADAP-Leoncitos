@@ -20,13 +20,13 @@
 
 **Contexto y trazabilidad:**
 - Se ven afectadas las clases `Usuario`, interfaz `Rol` y jerarquía `Lector`, `Administrador`, `SuperAdministrador`.
-- Se relaciona con los métodos de `Usuario` `puedeAccederDashboard()`, `puedeGestionarUsuarios()`, `puedeConfigurarSistema()`, `veTodosLosClientes()`, `puedeGestionarClientes()`, `puedeAprobarFacturas()`, `puedeConsultarHistorial()` y con `cambiarRol(nuevoRol: Rol)`.
+- Se relaciona con los métodos de `Usuario` `puedeAccederDashboard()`, `puedeGestionarUsuarios()`, `puedeConfigurarSistema()`, `puedeAccederACliente()`, `puedeGestionarClientes()`, `puedeAprobarFacturas()`, `puedeConsultarHistorial()` y con `cambiarRol(nuevoRol: Rol)`.
 - También afecta a `LeoncitosManager` en operaciones como `iniciarSesion()`, `asignarClientes()` o `listarUsuarios()`.
 
 **Problema de diseño:**
 - Hasta ahora, `Usuario` tenía un atributo `rol: RolUsuario` (un Enum), lo cual obligaba a resolver los permisos de cada usuario con condicionales `if/switch` en cada método.
 - Esto entraba en conflicto con el ***Principio Open/Closed***, obligando a modificar el código de las clases si queremos extender/modificar el sistema de roles y permisos.
-- El profesor nos advirtió que es poco seguro y propenso a errores (es fácil olvidar un caso en un if y dejar un agujero de seguridad).
+- Tras el feedback del profesorado se señaló que es poco seguro y propenso a errores (es fácil olvidar un caso en un if y dejar un agujero de seguridad).
 
 **Intención y justificación:**
 - Queremos encapsular cada conjunto de reglas de permisos en una clase concreta que implementa `Rol` a la que `Usuario` pregunta por sus permisos para una determinada acción en su rol actual.
@@ -50,6 +50,7 @@ Rol <|.. Administrador
 Rol <|.. SuperAdministrador
 
 class Usuario {
+  + puedeAccederACliente(cliente: Cliente): boolean
   + puedeAccederDashboard(): boolean
   + puedeGestionarUsuarios(): boolean
   + puedeConfigurarSistema(): boolean
@@ -71,14 +72,14 @@ interface Rol {
 ```
 
 **Comportamiento:** en el caso de `puedeGestionarUsuarios()`:
-1. Con `iniciarSesion()`, la interfaz `LeoncitosManager` obtiene el `Usuario` autenticado.
+1. La interfaz de usuario invoca `LeoncitosManager.iniciarSesion()` y obtiene el `Usuario` autenticado.
 2. Cuando la interfaz pregunta `usuario.puedeGestionarUsuarios()`, `Usuario` delega en `rol.puedeGestionarUsuarios()`.
-3. La interfaz `Rol` consulta la ***Matriz de permisos*** para este método y devuelve su respuesta `true/false`.
+3. Cada clase concreta de `Rol` responde con sus propias reglas, sin consultar ninguna tabla. La matriz de abajo solo resume esas respuestas.
 4. Por ejemplo, si el rol es `Administrador`, devuelve `true`; si es `Lector`, devuelve `false`.
 
 ![CU-07](../../Entrega2-actualizada/diagramas/secuencias/CU-07.png)
 
-[ * ] Si un `SuperAdministrador` cambia su rol mediante `cambiarRol()`, las siguientes consultas usan automáticamente la nueva estrategia sin modificar `Usuario`.
+[ * ] Si un `SuperAdministrador` cambia el rol de otro usuario mediante `cambiarRol()`, las siguientes consultas de ese usuario usan el nuevo rol, sin modificar `Usuario`.
 
 [ * ] ***Matriz de permisos por Rol***:
 
@@ -92,14 +93,16 @@ interface Rol {
 | puedeAprobarFacturas()    | F      | T             | T                  |
 | puedeConsultarHistorial() | F      | T             | T                  |
 
+[ * ] `puedeGestionarClientes()` se refiere al alta, baja e importación de clientes. La edición de los clientes asignados al lector la cubre `puedeAccederACliente()`.
+
 **Consecuencias:** 
 - ***Beneficios***: se eliminan condicionales por rol, se facilita añadir roles y se permite el cambio dinámico.
 - ***Costes***: mayor cantidad de clases (una por cada tipo de usuario que se quiera tener) y una indirección adicional por delegación.
 - ***Cambio futuro facilitado***: añadir un nuevo tipo de usuario, solo requeriría una nueva clase que implemente `Rol` (respeta el ***Principio Open/Closed***).
 
 **Integración:** 
-- El diagrama E/R se ha actualizado con la entidad `Rol` y la FK `nombre_rol` en `Usuario`, coherente con esta jerarquía.
 - El atributo simple `rol` de `Usuario` se sustituye por la asociación a `Rol` y su jerarquía de implementaciones.
+- En el E/R no hay cambios: la columna `rol` de `Usuario` se mantiene y el backend instancia la clase `Rol` correspondiente al leer cada usuario.
 
 
 ### PD-02 — Facade: LeoncitosManager como fachada
@@ -127,7 +130,7 @@ interface Rol {
 
 **Estructura:**
 
-``` puml
+```puml
 class LeoncitosManager <<control>> {
   + darAltaCliente()
   + importarClientesCSV()
@@ -145,14 +148,11 @@ LeoncitosManager "1" *-- "*" Usuario
 LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 ```
 
-[ * ] Podemos observar en el `diagrama_clases.puml` cómo `LeoncitosManager` utiliza `Factura`, `Pago`, `LogActividad` y `NotificacionInterna` en la ejecución de sus operaciones.
-
 **Comportamiento:** en el caso de `darAltaCliente()`:
-1. Para este caso de uso, la interfaz `LeoncitosManager` invoca únicamente ese método.
-2. Internamente, `LeoncitosManager` valida los datos.
-3. Crea el `Cliente`.
-4. Registra la acción en `LogActividad`.
-5. Genera una `NotificacionInterna` si corresponde.
+1. La interfaz de usuario invoca únicamente `LeoncitosManager.darAltaCliente(datos)`.
+2. `LeoncitosManager` crea el `Cliente` (`crearCliente(datos)`).
+3. Si falla el guardado en la base de datos, crea una `NotificacionInterna` de error, registra el fallo en `LogActividad` y cancela la operación.
+4. Si el guardado es correcto, registra la operación en `LogActividad` y confirma el resultado.
 
 ![CU-08](../../Entrega2-actualizada/diagramas/secuencias/CU-08.png)
 
@@ -174,7 +174,7 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 
 **Problema de diseño:** si existieran varias instancias de `ConfiguracionGlobal`, podrían aplicarse plazos de pago, idiomas o retenciones distintas según el punto del sistema. Esto produciría inconsistencias difíciles de detectar en facturación, avisos de impago y generación de documentos.
 
-**Intención y justificación:** garantizar que todo el sistema utilice una única configuración global coherente. El patrón Singleton centraliza el acceso a esa configuración y evita duplicados. En el modelo actual la unicidad se expresa mediante la restricción de datos y la composición 1..1; para una implementación completa del patrón convendría añadir un acceso controlado tipo `getInstance()`, aunque el diagrama de clases actual no lo muestra explícitamente.
+**Intención y justificación:** garantizar que todo el sistema utilice una única configuración global coherente. El patrón Singleton centraliza el acceso a esa configuración y evita duplicados. En el modelo actual la unicidad se expresa mediante la restricción de datos y la composición 1..1; para una implementación completa se añade un acceso controlado tipo `getInstance()`.
 
 **Participantes:**
 
@@ -185,7 +185,7 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 
 **Estructura:**
 
-``` puml
+```puml
 
 class ConfiguracionGlobal {
   - plazoPagoDiasDefecto: int = 5
@@ -193,16 +193,22 @@ class ConfiguracionGlobal {
   - formatoSerieFactura: String
   - retencionDatosAnios: int = 5
   - idiomaPrincipal: Idioma
+  - {static} instancia: ConfiguracionGlobal
+  + {static} getInstance(): ConfiguracionGlobal
   + cambiarIdioma()
   + aplicarCambios()
   + aplicarPlazosNuevos()
+  + restaurarConfiguracionOriginal()
   + restaurarValoresPredeterminados()
+  - ConfiguracionGlobal()
 }
 LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 
 ```
 
-[ * ] Restricción asociada del E/R: `ConfiguracionGlobal` es singleton de datos, indicado con `id_configuracion = 1` en el comentario.
+[ * ] Restricción asociada del E/R: `ConfiguracionGlobal` es singleton de datos, en la nota de restricciones.
+
+[ * ] El manager accede a la instancia única a través de `getInstance()`.
 
 **Comportamiento:** en el caso de modificar el plazo de pago por defecto del sistema:
 1. Con la llamada a `LeoncitosManager.actualizarConfiguracionGlobal()` se cambia el valor de `plazoPagoDiasDefecto: int`.
@@ -215,6 +221,7 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 - ***Beneficios***: se garantiza consistencia global y un punto único de cambio.
 - ***Costes***: introducir estado global, lo que puede dificultar pruebas unitarias si no se prevé una forma de sustituirlo.
 - ***Cambio futuro facilitado***: modificar el idioma principal o los días de aviso se aplica en una sola instancia.
+- El Singleton garantiza una única instancia dentro de cada proceso. Para que varias instancias de la API vean la misma configuración, la fuente de verdad es la fila única de la base de datos (`id_configuracion = 1`), de la que `getInstance()` carga y refresca los valores.
 
 **Integración:**
 - Documentación del patrón coherente con la restricción Singleton ya descrita en el E/R.
@@ -227,6 +234,6 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 | Artefacto anterior                | Cambio                                                                                                                                   | Motivo / patrón                                      | Versión o enlace actualizado                                        |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
 | `diagrama_clases.puml` (Entrega2) | El atributo `rol` de `Usuario` se sustituye por la interfaz `Rol` y las implementaciones `Lector`, `Administrador`, `SuperAdministrador` | PD-01 Strategy                                       | `diagrama_clases.puml` (Entrega2-actualizada)                       |
-| `modelo_datos.puml` (Entrega2)    | Se normaliza el rol mediante la entidad `Rol` y `Usuario.nombre_rol` como FK                                                             | PD-01 Strategy, coherencia con el diagrama de clases | `modelo_datos.puml` (Entrega2-actualizada)                          |
-| `LeoncitosManager`                | Simplemente se documenta ahora como interfaz que aplica el patrón Facade para los casos de uso del sistema                               | PD-02 Facade                                         | `diagrama_clases.puml` (Entrega2)                                   |
-| `ConfiguracionGlobal`             | Se refuerza su carácter único mediante composición 1..1, la restricción Singleton del E/R, y un nuevo método `getInstance()`             | PD-03 Singleton                                      | `diagrama_clases.puml` y `modelo_datos.puml` (Entrega2-actualizada) |
+| `modelo_datos.puml` (Entrega2)    | Sin cambios de estructura: la columna `rol` se mantiene (VARCHAR con CHECK) y el backend instancia la clase `Rol` correspondiente                                                             | PD-01 Strategy, coherencia con el diagrama de clases | `modelo_datos.puml` (Entrega2-actualizada)                          |
+| `LeoncitosManager`                | Se documenta ahora como clase de control que aplica el patrón Facade para los casos de uso del sistema                               | PD-02 Facade                                         | `diagrama_clases.puml` (Entrega2-actualizada)                                   |
+| `ConfiguracionGlobal`             | Se añaden `getInstance()`, la instancia estática y el constructor privado, y se documenta la restricción de fila única del E-R             | PD-03 Singleton                                      | `diagrama_clases.puml` y `modelo_datos.puml` (Entrega2-actualizada) |
