@@ -207,6 +207,7 @@ class ConfiguracionGlobal {
   - formatoSerieFactura: String
   - retencionDatosAnios: int = 5
   - idiomaPrincipal: Idioma
+  + getInstance()
   + cambiarIdioma()
   + aplicarCambios()
   + aplicarPlazosNuevos()

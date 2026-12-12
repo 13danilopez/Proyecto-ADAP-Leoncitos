@@ -76,7 +76,7 @@ interface Rol {
 3. La interfaz `Rol` consulta la ***Matriz de permisos*** para este método y devuelve su respuesta `true/false`.
 4. Por ejemplo, si el rol es `Administrador`, devuelve `true`; si es `Lector`, devuelve `false`.
 
-![CU-07](../../Entrega2-actualizada/diagramas/DIAGRAMAS_CORREGIDOS_(REVISAR)/secuencias/7.png)
+![CU-07](../../Entrega2-actualizada/diagramas/secuencias/CU-07.png)
 
 [ * ] Si un `SuperAdministrador` cambia su rol mediante `cambiarRol()`, las siguientes consultas usan automáticamente la nueva estrategia sin modificar `Usuario`.
 
@@ -154,7 +154,7 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 4. Registra la acción en `LogActividad`.
 5. Genera una `NotificacionInterna` si corresponde.
 
-![CU-08](../../Entrega2-actualizada/diagramas/DIAGRAMAS_CORREGIDOS_(REVISAR)/secuencias/8.png)
+![CU-08](../../Entrega2-actualizada/diagramas/secuencias/CU-08.png)
 
 [ * ] Observar que el cliente externo no necesita conocer ninguna de las clases con las que se interactúa ni el orden de las operaciones.
 
@@ -209,7 +209,7 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 2. Todos los casos de uso posteriores consultan la misma `ConfiguracionGlobal`.
 3. Del mismo modo, métodos como `generarFacturas()` y `enviarNotificacionesCobro()` usan el mismo idioma y los mismos días de aviso.
 
-![CU-10](../../Entrega2-actualizada/diagramas/DIAGRAMAS_CORREGIDOS_(REVISAR)/secuencias/10.png)
+![CU-10](../../Entrega2-actualizada/diagramas/secuencias/CU-10.png)
 
 **Consecuencias:**
 - ***Beneficios***: se garantiza consistencia global y un punto único de cambio.
@@ -229,4 +229,4 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 | `diagrama_clases.puml` (Entrega2) | El atributo `rol` de `Usuario` se sustituye por la interfaz `Rol` y las implementaciones `Lector`, `Administrador`, `SuperAdministrador` | PD-01 Strategy                                       | `diagrama_clases.puml` (Entrega2-actualizada)                       |
 | `modelo_datos.puml` (Entrega2)    | Se normaliza el rol mediante la entidad `Rol` y `Usuario.nombre_rol` como FK                                                             | PD-01 Strategy, coherencia con el diagrama de clases | `modelo_datos.puml` (Entrega2-actualizada)                          |
 | `LeoncitosManager`                | Simplemente se documenta ahora como interfaz que aplica el patrón Facade para los casos de uso del sistema                               | PD-02 Facade                                         | `diagrama_clases.puml` (Entrega2)                                   |
-| `ConfiguracionGlobal`             | Se refuerza su carácter único mediante composición 1..1 y restricción singleton del E/R                                                  | PD-03 Singleton                                      | `diagrama_clases.puml` y `modelo_datos.puml` (Entrega2-actualizada) |
+| `ConfiguracionGlobal`             | Se refuerza su carácter único mediante composición 1..1, la restricción Singleton del E/R, y un nuevo método `getInstance()`             | PD-03 Singleton                                      | `diagrama_clases.puml` y `modelo_datos.puml` (Entrega2-actualizada) |
