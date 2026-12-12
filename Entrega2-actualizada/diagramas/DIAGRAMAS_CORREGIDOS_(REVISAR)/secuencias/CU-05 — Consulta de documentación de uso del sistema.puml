@@ -1,0 +1,10 @@
+@startuml
+title CU-05 — Consulta de documentación de uso del sistema
+
+actor "Usuario"
+participant "LeoncitosManager"
+
+"Usuario" -> "LeoncitosManager" : accederDocumentacion()
+"LeoncitosManager" --> "Usuario" : mostrarDocumentacion()
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+title CU-10 — Modificación de configuración global del sistema
+
+actor "SuperAdmin"
+participant "LeoncitosManager"
+participant "ObjUsuario : Usuario"
+participant "ConfiguracionGlobal"
+participant "LogActividad"
+
+"SuperAdmin" -> "LeoncitosManager" : accederConfiguracionGlobal()
+"LeoncitosManager" -> "ObjUsuario : Usuario" : puedeConfigurarSistema()
+
+alt Sin permiso [False]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : false
+    "LeoncitosManager" -> "LogActividad" : registrarAccion()
+    "LeoncitosManager" --> "SuperAdmin" : mostrarError("Acceso denegado")
+else Con permiso [True]
+    "ObjUsuario : Usuario" --> "LeoncitosManager" : true
+    "LeoncitosManager" --> "SuperAdmin" : mostrarParametros()
+    "SuperAdmin" -> "LeoncitosManager" : actualizarConfiguracionGlobal(nuevosParametros)
+    "LeoncitosManager" -> "LeoncitosManager" : pausarAccionesSistema()
+    "LeoncitosManager" -> "ConfiguracionGlobal" : aplicarCambios()
+
+    alt Resultado de actualización [Error al actualizar]
+        "ConfiguracionGlobal" --> "LeoncitosManager" : error
+        "LeoncitosManager" -> "ConfiguracionGlobal" : restaurarValoresPredeterminados()
+        "LeoncitosManager" -> "LeoncitosManager" : rehabilitarSistema()
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "SuperAdmin" : notificarError()
+    else [Actualización correcta]
+        "ConfiguracionGlobal" --> "LeoncitosManager" : ok
+        "LeoncitosManager" -> "LeoncitosManager" : rehabilitarSistema()
+        "LeoncitosManager" -> "LogActividad" : registrarAccion()
+        "LeoncitosManager" --> "SuperAdmin" : confirmarActualizacion()
+    end
+end
+
+@enduml

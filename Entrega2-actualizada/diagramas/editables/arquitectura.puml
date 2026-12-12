@@ -1,0 +1,47 @@
+@startuml diagrama_despliegue
+' Diagrama de despliegue - App de facturas (revisado)
+
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam nodesep 220
+skinparam ranksep 150
+skinparam linetype ortho
+
+node "Web_Cliente_Browser" <<device>> as browser {
+  artifact "Facturas_Cliente_Bundle" as bundle
+}
+
+node "Web_Servidor_Host" <<executionEnvironment>> as host {
+  node "Contenedor_Frontend" <<Docker Container>> as docker_fe {
+    artifact "Frontend_Build_Estatico" as frontend
+  }
+  node "Contenedor_API" <<Docker Container>> as docker_api {
+    artifact "API_Backend" as api
+  }
+}
+
+node "Host_Base_Datos" <<executionEnvironment>> as dbhost {
+  artifact "SQL_Base_de_Datos" as db
+}
+
+node "Pasarela_Pago (externo)" <<externalSystem>> as pasarela {
+  artifact "Validador_Pago" as validador
+}
+
+' --- Caminos de comunicación (la flecha indica quién inicia) ---
+bundle -down-> frontend  : «HTTPS :443»\nactivos estáticos
+bundle -down-> api       : «HTTPS :443»\nAPI REST / JSON
+api    -down-> db        : «TCP/IP :5432»\nSQL
+api    -left-> validador : «HTTPS TLS 1.2+»\nsolicitud / verificación
+validador -right-> api   : «HTTPS TLS 1.2+»\nwebhook confirmación
+
+' Posición relativa
+pasarela -[hidden]right- host
+
+legend bottom
+  El navegador obtiene el bundle estático desde Contenedor_Frontend (HTTPS)
+  y se comunica únicamente con Contenedor_API. Toda integración con la
+  pasarela externa y la base de datos queda centralizada en API_Backend.
+endlegend
+
+@enduml

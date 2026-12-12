@@ -1,0 +1,225 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+
+' Convención: "*" = atributo obligatorio (NOT NULL); sin "*" = opcional (NULL)
+
+entity "Rol" as rol {
+  *nombre : VARCHAR(20) <<PK>> <<CHECK: Lector | Administrador | SuperAdministrador>>
+}
+
+entity "Usuario" as usuario {
+  *email_corporativo : VARCHAR(100) <<PK>>
+  --
+  *nombre_rol : VARCHAR(20) <<FK>>
+  *contrasena_hash : VARCHAR(255)
+  *activo : BOOLEAN <<DEFAULT: TRUE>>
+}
+
+entity "Cliente" as cliente {
+  *nif : VARCHAR(20) <<PK>>
+  --
+  *email_responsable : VARCHAR(100) <<FK>>
+  *nombre_comercial : VARCHAR(100)
+  *razon_social : VARCHAR(100)
+  *direccion_calle : VARCHAR(100)
+  *direccion_numero : INTEGER
+  direccion_piso : VARCHAR(20)
+  *direccion_ciudad : VARCHAR(100)
+  *direccion_pais : VARCHAR(50)
+  departamento : VARCHAR(50)
+  *inicio_plan : DATE
+  *tipo_plan : VARCHAR(50)
+  *rango_facturacion_cantidad : DECIMAL(10,2)
+  *rango_facturacion_divisa : VARCHAR(10)
+  *estado : VARCHAR(20) <<CHECK: Activo | EnPausa | BajaSolicitada | Baja>>
+  *factura_recurrente : BOOLEAN
+  motivo_pausa : VARCHAR(255)
+  fecha_reactivacion_prevista : DATE
+  fecha_baja : DATE
+}
+
+entity "Cliente_Etiqueta" as cliente_etiqueta {
+  *nif_cliente : VARCHAR(20) <<FK>> <<PK>>
+  *etiqueta : VARCHAR(50) <<PK>>
+}
+
+entity "Usuario_Cliente_Asignado" as usr_clie {
+  *email_usuario : VARCHAR(100) <<FK>> <<PK>>
+  *nif_cliente : VARCHAR(20) <<FK>> <<PK>>
+}
+
+entity "Contacto" as contacto {
+  *id_contacto : INTEGER <<PK>>
+  --
+  *nif_cliente : VARCHAR(20) <<FK>>
+  *nombre : VARCHAR(100)
+}
+
+entity "Contacto_Email" as contacto_email {
+  *id_email : INTEGER <<PK>>
+  --
+  *id_contacto : INTEGER <<FK>>
+  *direccion_email : VARCHAR(100)
+}
+
+entity "Contacto_Telefono" as contacto_telefono {
+  *id_telefono : INTEGER <<PK>>
+  --
+  *id_contacto : INTEGER <<FK>>
+  *numero : VARCHAR(20)
+}
+
+entity "Factura" as factura {
+  *id_factura : INTEGER <<PK>>
+  --
+  *nif_cliente : VARCHAR(20) <<FK>>
+  *email_creador : VARCHAR(100) <<FK>>
+  id_factura_original : INTEGER <<FK>>
+  *serie : VARCHAR(50)
+  numero : INTEGER
+  *fecha_emision : DATE
+  *fecha_vencimiento : DATE
+  *importe_cantidad : DECIMAL(10,2)
+  *importe_divisa : VARCHAR(10)
+  *idioma : VARCHAR(10) <<CHECK: ES | EN | FR | DE>>
+  *tipo : VARCHAR(20) <<CHECK: Puntual | Recurrente | Extraordinaria | Rectificativa>>
+  *estado : VARCHAR(20) <<CHECK: Borrador | Pendiente | Pagada | VencidaImpagada | Incobrable | Condonada>>
+  *requiere_aprobacion : BOOLEAN
+  estado_aprobacion : VARCHAR(20) <<CHECK: Pendiente | Aprobada | Rechazada>>
+}
+
+entity "Pago" as pago {
+  *id_transaccion : VARCHAR(100) <<PK>>
+  --
+  *id_factura : INTEGER <<FK>>
+  *fecha_pago : DATE
+  *importe_recibido_cantidad : DECIMAL(10,2)
+  *importe_recibido_divisa : VARCHAR(10)
+  *pasarela_origen : VARCHAR(50)
+}
+
+entity "LogActividad" as log_actividad {
+  *id_log : INTEGER <<PK>>
+  --
+  email_autor : VARCHAR(100) <<FK>>
+  *fecha_hora : DATETIME
+  *accion : VARCHAR(100)
+  tipo_entidad : VARCHAR(30) <<CHECK: Cliente | Factura | Pago | Usuario | Configuracion>>
+  id_entidad : VARCHAR(50)
+  detalle_modificacion : TEXT
+}
+
+entity "NotificacionInterna" as notificacion {
+  *id_notificacion : INTEGER <<PK>>
+  --
+  *email_destinatario : VARCHAR(100) <<FK>>
+  *fecha : DATETIME
+  *motivo : VARCHAR(255)
+  tipo_elemento : VARCHAR(30) <<CHECK: Cliente | Factura | Pago | Usuario>>
+  elemento_relacionado_id : VARCHAR(50)
+  *estado : VARCHAR(20) <<CHECK: Pendiente | EnRevision | Resuelta>>
+}
+
+entity "ConfiguracionGlobal" as configuracion {
+  *id_configuracion : INTEGER <<PK>>
+  --
+  *plazo_pago_dias_defecto : INTEGER <<DEFAULT: 5>>
+  *formato_serie_factura : VARCHAR(50)
+  *retencion_datos_anios : INTEGER <<DEFAULT: 5>>
+  *idioma_principal : VARCHAR(10) <<CHECK: ES | EN | FR | DE>>
+}
+
+entity "Configuracion_DiasAviso" as config_dias {
+  *id_dia_aviso : INTEGER <<PK>>
+  --
+  *id_configuracion : INTEGER <<FK>>
+  *dia : INTEGER
+}
+
+' --- Relaciones ---
+
+' Roles y Usuarios
+rol ||--o{ usuario : "es el rol de"
+
+' Usuarios y Clientes
+usuario ||--o{ cliente : "es responsable de"
+usuario ||--o{ usr_clie : "tiene asignado"
+cliente ||--o{ usr_clie : "asignado a"
+cliente ||--o{ cliente_etiqueta : "tiene etiquetas"
+
+' Contactos
+cliente ||--|{ contacto : "posee"
+contacto ||--o{ contacto_email : "tiene emails"
+contacto ||--o{ contacto_telefono : "tiene telefonos"
+
+' Facturación
+cliente ||--o{ factura : "asociada a"
+usuario ||--o{ factura : "creador"
+factura |o--o{ factura : "es rectificada por"
+factura ||--o{ pago : "contiene"
+
+' Trazabilidad y Alertas
+usuario |o--o{ log_actividad : "autor de"
+usuario ||--o{ notificacion : "recibe"
+
+' Configuración de arrays
+configuracion ||--o{ config_dias : "dias_aviso_impago"
+
+
+' --- Restricciones (Constraints) ---
+
+note bottom of rol
+  <b>Notas de Rol (polimorfismo de datos):</b>
+  - { Representa la interfaz Rol y sus implementaciones Lector, Administrador y SuperAdministrador }
+  - { Los roles no tienen atributos propios: se mapean a una unica tabla catalogo con una fila por tipo de rol }
+  - { Contenido fijo: 'Lector', 'Administrador', 'SuperAdministrador' }
+  - { Los permisos (puedeAccederDashboard, puedeGestionarUsuarios, etc.) son comportamiento y los implementa cada clase de rol en la aplicacion; no se almacenan en la base de datos }
+  - { Usuario.nombre_rol es modificable (UPDATE) para permitir cambiarRol() en ejecucion }
+end note
+
+note bottom of factura
+  <b>Restricciones de Factura:</b>
+  - { UNIQUE (serie, numero) }
+  - { estado = 'Borrador' IMPLIES numero IS NULL }
+  - { estado <> 'Borrador' IMPLIES numero IS NOT NULL }
+  - { tipo = 'Rectificativa' IMPLIES id_factura_original IS NOT NULL }
+  - { tipo = 'Rectificativa' IMPLIES serie distinta de la serie de la factura original }
+  - { tipo = 'Extraordinaria' IMPLIES requiere_aprobacion = TRUE AND estado_aprobacion IS NOT NULL }
+  - { requiere_aprobacion = FALSE IMPLIES estado_aprobacion IS NULL }
+  - { estado = 'Condonada' IMPLIES carece de pagos }
+  - { estado = 'Pagada' IMPLIES tiene pagos asociados }
+end note
+
+note bottom of pago
+  <b>Restricciones de Pago:</b>
+  - { id_transaccion unico: un evento repetido de la pasarela se descarta }
+  - { importe_recibido distinto del importe de la factura IMPLIES se genera NotificacionInterna y la factura no pasa a 'Pagada' automaticamente }
+end note
+
+note bottom of cliente
+  <b>Restricciones de Cliente:</b>
+  - { estado = 'Baja' IMPLIES NO tener facturas en estado 'Pendiente' o 'VencidaImpagada' }
+  - { estado = 'Baja' IMPLIES fecha_baja IS NOT NULL (borrado logico, se conserva retencion_datos_anios) }
+  - { estado IN ('EnPausa','Baja','BajaSolicitada') IMPLIES no se generan facturas recurrentes }
+  - { factura_recurrente = FALSE IMPLIES no se generan facturas de tipo 'Recurrente' automaticamente }
+end note
+
+note bottom of usr_clie
+  <b>Restricciones de Permisos:</b>
+  - { Solo los usuarios cuyo nombre_rol sea 'Lector' o 'Administrador' figuran en esta tabla de asignaciones }
+end note
+
+note bottom of log_actividad
+  <b>Notas de LogActividad:</b>
+  - { Las notificaciones enviadas a clientes (FR-55) se registran aqui: accion = 'NotificacionCliente', tipo_entidad = 'Factura', id_entidad = id_factura, detalle_modificacion = destinatario, canal, estado }
+  - { email_autor IS NULL cuando la accion la ejecuta un proceso automatico }
+end note
+
+note bottom of configuracion
+  <b>Restricciones de Configuracion:</b>
+  - { Entidad singleton: una unica fila (id_configuracion = 1) }
+  - { Configuracion_DiasAviso: UNIQUE (id_configuracion, dia) }
+end note
+@enduml

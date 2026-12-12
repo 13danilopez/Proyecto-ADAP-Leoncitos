@@ -1,0 +1,275 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Nif <<primitiveType>> {
+  + nif: String
+}
+class Email <<primitiveType>> {
+  + direccion: String
+}
+class Movil <<primitiveType>> {
+  + num: String
+}
+class Direccion <<dataType>> {
+  + calle: String
+  + num: int
+  + piso: String
+  + ciudad: String
+  + pais: String
+}
+class Dinero <<primitiveType>> {
+  + cantidad: double
+  + divisa: Moneda
+}
+
+enum EstadoCliente {
+  Activo
+  EnPausa
+  BajaSolicitada
+  Baja
+}
+enum EstadoFactura {
+  Borrador
+  Pendiente
+  Pagada
+  VencidaImpagada
+  Incobrable
+  Condonada
+}
+enum TipoFactura {
+  Puntual
+  Recurrente
+  Extraordinaria
+  Rectificativa
+}
+enum EstadoAprobacion {
+  Pendiente
+  Aprobada
+  Rechazada
+}
+enum EstadoNotificacion {
+  Pendiente
+  EnRevision
+  Resuelta
+}
+enum Idioma {
+  ES
+  EN
+  FR
+  DE
+}
+
+class LeoncitosManager <<control>> {
+  + iniciarSesion()
+  + darAltaCliente()
+  + importarClientesCSV()
+  + modificarCliente()
+  + darBajaCliente()
+  + listarClientes()
+  + darAltaUsuario()
+  + modificarUsuario()
+  + darBajaUsuario()
+  + listarUsuarios()
+  + asignarClientes()
+  + generarFacturas()
+  + modificarPreferenciasDePago()
+  + consultarHistorialFacturas()
+  + consultarHistorialModificaciones()
+  + filtrarLogs()
+  + generarReporteDashboard()
+  + actualizarConfiguracionGlobal()
+  + procesarPagosSimulados()
+  + enviarNotificacionesCobro()
+  - pausarAccionesSistema()
+  - rehabilitarSistema()
+}
+
+class Usuario {
+  - emailCorporativo: Email
+  - contrasenaHash: String
+  - activo: boolean
+  + autenticar(): boolean
+  + cambiarContrasena()
+  + verificarContrasena()
+  + cambiarRol(nuevoRol: Rol)
+  + puedeAccederACliente(cliente: Cliente): boolean
+  + puedeAccederDashboard(): boolean
+  + puedeGestionarUsuarios(): boolean
+  + puedeConfigurarSistema(): boolean
+  + puedeGestionarClientes(): boolean
+  + puedeAprobarFacturas(): boolean
+  + puedeConsultarHistorial(): boolean
+}
+
+interface Rol {
+  + puedeAccederDashboard(): boolean
+  + puedeGestionarUsuarios(): boolean
+  + puedeConfigurarSistema(): boolean
+  + veTodosLosClientes(): boolean
+  + puedeGestionarClientes(): boolean
+  + puedeAprobarFacturas(): boolean
+  + puedeConsultarHistorial(): boolean
+}
+
+class Lector {
+  + puedeAccederDashboard(): boolean
+  + puedeGestionarUsuarios(): boolean
+  + puedeConfigurarSistema(): boolean
+  + veTodosLosClientes(): boolean
+  + puedeGestionarClientes(): boolean
+  + puedeAprobarFacturas(): boolean
+  + puedeConsultarHistorial(): boolean
+}
+
+class Administrador {
+  + puedeAccederDashboard(): boolean
+  + puedeGestionarUsuarios(): boolean
+  + puedeConfigurarSistema(): boolean
+  + veTodosLosClientes(): boolean
+  + puedeGestionarClientes(): boolean
+  + puedeAprobarFacturas(): boolean
+  + puedeConsultarHistorial(): boolean
+}
+
+class SuperAdministrador {
+  + puedeAccederDashboard(): boolean
+  + puedeGestionarUsuarios(): boolean
+  + puedeConfigurarSistema(): boolean
+  + veTodosLosClientes(): boolean
+  + puedeGestionarClientes(): boolean
+  + puedeAprobarFacturas(): boolean
+  + puedeConsultarHistorial(): boolean
+}
+
+class Cliente {
+  - nif: Nif
+  - nombreComercial: String
+  - razonSocial: String
+  - direccionFiscal: Direccion
+  - etiquetas: String[*]
+  - departamento: String[0..1]
+  - inicioPlan: Date
+  - tipoPlan: String
+  - rangoFacturacionAnual: Dinero
+  - estado: EstadoCliente
+  - facturaRecurrente: boolean
+  - motivoPausa: String[0..1]
+  - fechaReactivacionPrevista: Date[0..1]
+  - fechaBaja: Date[0..1]
+  + solicitarBaja()
+  + pausarSuscripcion()
+  + actualizarPreferencias()
+  + añadirContacto()
+  + quitarContacto()
+}
+
+class Contacto {
+  - nombre: String
+  - email: Email[*]
+  - telefono: Movil[*]
+  + agregarEmail()
+  + eliminarEmail()
+  + agregarTelefono()
+  + eliminarTelefono()
+}
+
+class Factura {
+  - serie: String
+  - numero: int[0..1]
+  - fechaEmision: Date
+  - fechaVencimiento: Date
+  - importe: Dinero
+  - idioma: Idioma
+  - tipo: TipoFactura
+  - estado: EstadoFactura
+  - requiereAprobacion: boolean
+  - estadoAprobacion: EstadoAprobacion[0..1]
+  + guardarBorrador()
+  + emitir()
+  + registrarPago()
+  + marcarComoVencida()
+  + condonar()
+  + getEstado(): EstadoFactura
+  + reqAprobacion(): boolean
+  + isAprobada(): boolean
+}
+
+class Pago {
+  - idTransaccion: String
+  - fechaPago: Date
+  - importeRecibido: Dinero
+  - pasarelaOrigen: String
+}
+
+class ConfiguracionGlobal {
+  - plazoPagoDiasDefecto: int = 5
+  - diasAvisoImpago: int[*]
+  - formatoSerieFactura: String
+  - retencionDatosAnios: int = 5
+  - idiomaPrincipal: Idioma
+  + cambiarIdioma()
+  + aplicarCambios()
+  + aplicarPlazosNuevos()
+  + restaurarValoresPredeterminados()
+}
+
+class LogActividad {
+  - fechaHora: Date
+  - accion: String
+  - detalleModificacion: String
+  - tipoEntidad: String[0..1]
+  - idEntidad: String[0..1]
+  + registrarAccion()
+  + getLog()
+}
+
+class NotificacionInterna {
+  - fecha: Date
+  - motivo: String
+  - elementoRelacionadoID: String
+  - estado: EstadoNotificacion
+  + crear()
+  + actualizarEstado()
+}
+
+LeoncitosManager "1" *-- "*" Cliente
+LeoncitosManager "1" *-- "*" Usuario
+LeoncitosManager "1" *-- "1" ConfiguracionGlobal
+Cliente "1" *-- "1..*" Contacto
+Factura "1" *-- "0..*" Pago
+Cliente "1" o-- "0..*" Factura
+
+Usuario "*" --> "1" Rol : -rol
+Rol <|.. Lector
+Rol <|.. Administrador
+Rol <|.. SuperAdministrador
+
+Factura "0..*" --> "1" Usuario : -creador
+Factura "0..*" --> "0..1" Factura : -original
+Usuario "1" <-- "0..*" NotificacionInterna : -destinatario
+Usuario "0..1" <-- "0..*" LogActividad : -autorCambio
+
+Usuario "1" -- "0..*" Cliente : -responsable
+Usuario "0..*" -- "0..*" Cliente : -clientesAsignados
+
+note top of Factura
+  { Factura.estado = Borrador implies Factura.numero = null }
+  { Factura.tipo = Rectificativa implies Factura.original != null }
+  { Factura.tipo = Extraordinaria implies Factura.requiereAprobacion = true and Factura.estadoAprobacion != null }
+end note
+
+note bottom of Pago
+  { Factura.estado = Condonada implies Pago->isEmpty() }
+  { Factura.estado = Pagada implies Pago->notEmpty() }
+end note
+
+note on link
+  { Usuario.clientesAsignados->notEmpty() implies (Usuario.rol.oclIsTypeOf(Lector) or Usuario.rol.oclIsTypeOf(Administrador)) }
+end note
+
+note bottom of Rol
+  Usuario delega en su Rol todas las preguntas de permisos.
+  El rol se puede cambiar en ejecucion con cambiarRol().
+end note
+
+@enduml
