@@ -47,43 +47,43 @@
 
 | Tarea                                                  | Responsable       | Milestone             | Prioridad | Etiqueta     | Descripción / estado                                                            |
 | ------------------------------------------------------ | ----------------- | --------------------- | --------- | ------------ | ------------------------------------------------------------------------------- |
-| Correción del informe scrum de la entrega 2            | Luis y Daniel D.   | Entrega 2 actualizada | Alta      | Plantilla   | Habia que corregir datos faltantes en el informe Scrum y revisar anotaciones del profesorado                       |
+| Correción del informe scrum de la entrega 2            | Luis y Daniel D.   | Entrega 2 actualizada | Alta      | informe   | Habia que corregir datos faltantes en el informe Scrum y revisar anotaciones del profesorado                       |
 | Actualización del diagrama de clase	                 | Wail			     | Entrega 2 actualizada | Alta      | diagramas    | Corrección de ciertos apartados del diagrama de clase |
 | Actualizar diagrmas de secuencia                       | Luis              | Entrega 2 actualizada | Alta      | diagramas    | Con la modificación del diagrama de clase hay darle consistencia a todo y corregir los diagramas de secuencia.                   	 |
-| ...                             						 | Daniel D.         | Entrega 2             | Media     | diagramas    | Elaborar diagrama de arquitectura y documentarlo                                |
-| ...                                    				 | Wail y Jesús      | Entrega 2             | Media     | diagramas    | Elaborar diagrama de clases y documentarlo                                      |
-| ...                           						 | Luis              | Entrega 2             | Media     | diagramas    | Elaborar diagramas de secuencias 1 a 5 y documentarlos                          |
-| ...                        							 | José              | Entrega 2             | Media     | diagramas    | Elaborar diagramas de secuencias 6 a 10 y documentarlos                         |
-| ...                                          			 | Jesús             | Entrega 2             | Media     | diagramas    | Elaborar diagramas entidad-relación y documentarlo                              |
-| ...													 | Daniel L.         | Entrega 2             | Media     | repositorio  | Restructurar el repo según la plantilla proporcionada para la 2da entrega       |
+| Realizar patrones de dieño                          	 | Daniel L.         | Entrega 3             | Media     | patrones     | Completar y terminar el archivo .md de los patrones de diseño                            |
+| Realización del diseño de la interfaz                  | Jesús             | Entrega 3             | Media     | interfaz     | Completar y terminar el archivo .md del diseño de interfaz                               |
+| Realización del informe scrum                          | Luis              | Entrega 3             | Media     | informe      | Tener al día el informe scrum con novedades, inconvenientes etc...                         |
+
 
 ## Problemas y riesgos
 
-| Sprint   | Problema/riesgo                                                               | Impacto                               | Medida aplicada                                                 | Estado                              |
-| -------- | ----------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------- | ----------------------------------- |
+| Sprint   | Problema/riesgo                                                               | Impacto                                | Medida aplicada                                                 | Estado                              |
+| -------- | ----------------------------------------------------------------------------- | -------------------------------------  | --------------------------------------------------------------- | ----------------------------------- |
 | Sprint 1 | Correción de errores en la anterior entrega.                                  | Retraso en tareas de Entrega 3         | Organización y realización rápida de las correcciones para seguir con la entrega 3.                              | Terminado                           |
-| Sprint 2 | Organización de las tareas para la entrega 3.                                  | Falta de entendimiento del grupo       | Lamada grupal de 20 minutos para organizar todo y que quede claro el rol de cada miembro en esta entrega                            | Terminado                           |
-| Sprint 2 | Diagramas de secuencia en formato `.mdj` (`.puml` requerido)                  | Requisito necesario para la Entrega 2 | Pudimos pasarlos a PlantUML empleando extensiones y ayuda de IA | Terminado                           |
-| Sprint 2 | Confusión sobre qué evidencias presentar exactamente en `Entrega2/evidencias` | Duda no resuelta para la Entrega 2    | Presentar capturas de commits y branches de GitKraken y GitHub  | Confirmación pendiente del profesor |
+| Sprint 1 | Actualización de diagrama de clase                                   | Modificación o corrección de los demás diagramas| Cada miembro actualiza los diagramas que hicieron en la anterior entrega para garantizar revisión concienzuda.                              | Terminado                           |
+| Sprint 2 | Organización de las tareas para la entrega 3.                                  | Falta de entendimiento del grupo      | Lamada grupal de 20 minutos para organizar todo y que quede claro el rol de cada miembro en esta entrega                            | Terminado                           |
+
 
 ## Revisión y retrospectiva
 
 - **Logros:**
-	- Primera definición de funciones y métodos del sistema para el diagrama de clases.
-	- Reuniones fuera de horario académico.
-	- Actualización mediante revisión exhaustiva de documentos de la Entrega 1.
+	- Evolución y refinamiento del diagrama de clases (incorporando la interfaz Rol con Lector, Administrador y SuperAdministrador, métodos específicos en las entidades y nuevas restricciones/relaciones).
+	- Generación y estructuración completa de los diagramas de secuencia de CU-01 a CU-10 en formato PlantUML (.puml), alineados con el modelo de clases y las especificaciones de casos de uso.
+	- Corrección de los flujos condicionales y opcionales en los .puml (alt/else/end y opt/end) a partir de las observaciones del profesor.
 
 - **Aspectos positivos:**
-	- Contraste de decisiones del equipo con feedback de profesores y del cliente.
-	- Revisión de especificaciones de casos de uso para asegurar coherencia con requisitos y demás características del sistema ya definidas.
-	- Mantenimiento de la plantilla de entrega proporcionada en el repositorio.
 	- Reparto/división eficiente de tareas.
+	- Capacidad de reacción rápida para reestructurar los archivos .puml y corregir las ramas que iban seguidas sin encapsular en bloques alt/opt.
+	- Esfuerzo por mantener la trazabilidad entre el diagrama de clases actualizado, las especificaciones de casos de uso (CU-01–CU-10) y los diagramas de secuencia.
+	- Coordinación del equipo para unificar criterios y revisar los cambios antes de la entrega.
+	
 
 - **Mejoras:**
-	- Requisitos más coherentes y específicos.
-	- Especificaciones de casos de uso incluidas (faltaban en la Entrega 1).
-	- Trazabilidad de errores del sistema.
+	- Evitar depender de conversores/plugins que no soportan diagramas de secuencia o que requieren ajustes manuales, validando desde el principio la renderización de cada .puml (y su codificación UTF-8 para tildes y caracteres especiales).
+	- Revisar con mayor antelación la consistencia exacta de nombres de métodos y parámetros entre clases y secuencias.
+	- Encapsular siempre desde el inicio las bifurcaciones (True/False, éxito/error) y pasos opcionales dentro de alt/else/end y opt/end al redactar o exportar los .puml.
 
 - **Acciones siguientes:**
-	- Repaso de diagramas de Entrega2 con el feedback proporcionado.
-	- Tomar nota de las validaciones/objeciones del cliente (Alejandro) con respecto a nuestro trabajo realizado.
+	- Verificar la renderización visual de los 10 archivos .puml (CU-01.puml a CU-10.puml) y comprobar que no haya caracteres corruptos ni errores de sintaxis.
+	- Contrastar los .puml corregidos y el diagrama de clases actualizado con el feedback del profesor y las validaciones/objeciones del cliente.
+	- Preparar la versión final integrada en el repositorio para la entrega correspondiente
