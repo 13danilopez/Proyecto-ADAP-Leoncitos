@@ -4,16 +4,20 @@
 ## 1. Contexto de uso
 [Actores, objetivos, dispositivos y entorno de uso; referenciar requisitos y casos de uso existentes.]
 
-Actores: Lector, Administrador, SuperArministrador
+Actores: Lector, Administrador, SuperArministrador, Sistema de Mensajería y Entidad Bancaria.. [Casos_de_Uso (Entrega1)]
+Objetivos: Minimizar y automatizar lo máximo posible la gestión administrativa para evitar errores de cálculo manuales mediante la generación de una plataforma ágil y sencilla que permita emitir facturas, gestionar pagos y generar cobros de manera automática e independiente a la APP original (BrainOS). [NFR-18, NFR-19]
 Dispositivos: Ordenador, móvil, tablet
-Entorno de uso: La aplicación está dirigida a un personal administrativo en un entorno laboral  sea en oficina o fuera de ella ya que se pidió la posibilidad de un uso multiplataforma para, en caso de estar viajando poder usar la APP de manera rápida, sencilla e intuitiva para checkeos o acciones rápidas [BR-02, BR-03,
+Entorno de uso: La aplicación está dirigida a un personal administrativo en un entorno laboral  sea en oficina o fuera de ella ya que se pidió la posibilidad de un uso multiplataforma para, en caso de estar viajando poder usar la APP de manera rápida, sencilla e intuitiva para checkeos o acciones rápidas [BR-02, BR-03, NFR-01, NFR-04]
 
 
 
 ## 2. Catálogo de pantallas
 | ID | Pantalla | Actor | Caso(s) de uso | Objetivo | Boceto |
 |---|---|---|---|---|---|
-| UI-01 | [nombre] | [actor] | CU-XX | [objetivo] | [ruta] |
+| UI-01 | Login | Lector, Administrador, SuperAdministrador | CU-01 | Permitir a un Usuario dado de alta por Turbine iniciar sesión con las credenciales proporcionadas y validarlas | [ruta] |
+| UI-02      | Panel Principal (Dashboard)      | Todos                                          | CU-02, CU-06      | Tener una preview rápida de las acciones pendientes de realizar, estados de pago de las empresas, facturación, cuántas se encuentran en cada estado y cuáles son respectivamente                                                                                                               |        |
+| UI-03           | Historial                                 | Todos                                          |       |                                                                                                                |        |
+|            |                      |                                           |       |                                                                                                                |        |
 
 ## 3. Modelo de navegación
 [Insertar diagrama exportado y enlace a fuente PlantUML. Identificar pantallas, acciones y condiciones de transición. Incluir retornos, cancelaciones y errores relevantes.]
