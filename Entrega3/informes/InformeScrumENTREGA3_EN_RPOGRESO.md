@@ -49,7 +49,7 @@
 | ------------------------------------------------------ | ----------------- | --------------------- | --------- | ------------ | ------------------------------------------------------------------------------- |
 | Correción del informe scrum de la entrega 2            | Luis y Daniel D.   | Entrega 2 actualizada | Alta      | informe   | Habia que corregir datos faltantes en el informe Scrum y revisar anotaciones del profesorado                       |
 | Actualización del diagrama de clase	                 | Wail			     | Entrega 2 actualizada | Alta      | diagramas    | Corrección de ciertos apartados del diagrama de clase |
-| Actualizar diagrmas de secuencia                       | Luis              | Entrega 2 actualizada | Alta      | diagramas    | Con la modificación del diagrama de clase hay darle consistencia a todo y corregir los diagramas de secuencia.                   	 |
+| Actualizar los 10 diagramas de secuencia                       | Luis              | Entrega 2 actualizada | Alta      | diagramas    | Con la modificación del diagrama de clase hay darle consistencia a todo y corregir los diagramas de secuencia.                   	 |
 | Realizar patrones de dieño                          	 | Daniel L.         | Entrega 3             | Media     | patrones     | Completar y terminar el archivo .md de los patrones de diseño                            |
 | Realización del diseño de la interfaz                  | Jesús             | Entrega 3             | Media     | interfaz     | Completar y terminar el archivo .md del diseño de interfaz                               |
 | Realización del informe scrum                          | Luis              | Entrega 3             | Media     | informe      | Tener al día el informe scrum con novedades, inconvenientes etc...                         |
@@ -89,4 +89,3 @@
 	- Verificar la renderización visual de los 10 archivos .puml (CU-01.puml a CU-10.puml) y comprobar que no haya caracteres corruptos ni errores de sintaxis.
 	- Contrastar los .puml corregidos y el diagrama de clases actualizado con el feedback del profesor y las validaciones/objeciones del cliente.
 	- Preparar la versión final integrada en el repositorio para la entrega correspondiente
-****
