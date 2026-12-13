@@ -39,9 +39,9 @@
 
 | Qué hacer  | Qué hemos hecho                                                                                                                                                                                                                                                                    |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mantener   | - La creación y uso del repositorio de GitHub para facilitar la contribución del equipo en cualquier momento.<br>- La alta tasa de tareas completadas durante las sesiones.<br>- El trabajo individual y su posterior puesta en común para dar con nuevas ideas y puntos de vista. |
-| Mejorar    | - ... <br>- ...                                 |
-| Cambiar    | - ... <br>- ...                                  |
+| Mantener   | - La alta tasa de tareas completadas durante las sesiones.<br>- El trabajo individual y su posterior puesta en común para dar con nuevas ideas y puntos de vista.<br>- La coordinación en reuniones breves y enfocadas para repartir tareas y resolver bloqueos rápido. |
+| Mejorar    | - La revisión cruzada entre compañeros antes de dar una tarea por cerrada para asegurar coherencia entre documentos.<br>-Validar desde el principio la renderización visual y la codificación de los archivos .puml para evitar caracteres corruptos o errores de sintaxis.<br>- Asegurar el encapsulado de bifurcaciones y pasos opcionales en bloques alt/else/end y opt/end desde el primer borrador.<br>- Mantener al día el estado de las tareas y los informes conforme avanza el Sprint para no acumular correcciones ni dejar pendientes (Manual de usuario, Patrones de diseño).                             |
+| Cambiar    | - Dejar de apoyarse en herramientas o exportaciones que no soportan diagramas de secuencia sin comprobar antes su alcance y su salida real.                          |
 
 ## Información de tareas
 
@@ -53,6 +53,8 @@
 | Realizar patrones de dieño                          	 | Daniel L.         | Entrega 3             | Media     | patrones     | Completar y terminar el archivo .md de los patrones de diseño                            |
 | Realización del diseño de la interfaz                  | Jesús             | Entrega 3             | Media     | interfaz     | Completar y terminar el archivo .md del diseño de interfaz                               |
 | Realización del informe scrum                          | Luis              | Entrega 3             | Media     | informe      | Tener al día el informe scrum con novedades, inconvenientes etc...                         |
+| Realización del manual de usuario                         | Daniel D.              | Entrega 3             | Media     | manual      | Completar y terminar el manual de usuario.                       |
+|Implementación de la interfaz                       | José Javier            | Entrega 3             | Baja     | implementación      | Con el tiempo que sobra  José Javier se encarga de la implementación voluntaria de la interfaz.                       |
 
 
 ## Problemas y riesgos
@@ -87,3 +89,4 @@
 	- Verificar la renderización visual de los 10 archivos .puml (CU-01.puml a CU-10.puml) y comprobar que no haya caracteres corruptos ni errores de sintaxis.
 	- Contrastar los .puml corregidos y el diagrama de clases actualizado con el feedback del profesor y las validaciones/objeciones del cliente.
 	- Preparar la versión final integrada en el repositorio para la entrega correspondiente
+****
