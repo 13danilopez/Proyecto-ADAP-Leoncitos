@@ -1,11 +1,11 @@
 # Diseño de la interfaz gráfica
 
 **Equipo:** Leoncitos  
-**Proyecto:** Plataforma interna de gestión, facturación y cobros de
-TurbineH  
+**Proyecto:** Plataforma interna de gestión, facturación y cobros de TurbineH  
 **Versión:** Actualización de las pantallas de alta fidelidad  
 **Fecha de revisión:** 13/12/2026
 
+---
 
 ## 1. Contexto de uso
 
@@ -36,7 +36,10 @@ La aplicación está destinada a utilizarse desde ordenador, tableta y teléfono
 
 Las capturas incluidas en este documento representan la distribución de escritorio exportada desde el diseño. No se han aportado capturas específicas de las versiones para móvil o tableta.
 
+---
+
 ## 2. Catálogo de pantallas
+
 | ID    | Pantalla | Actores | Caso(s) de uso | Objetivo | Boceto|
 |-------|-----------------------------|-----------------------------------------------------------------------------------------|----------------|-------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
 | UI-01 | Inicio de sesión | Lector, Administrador y SuperAdministrador | CU-01 | Permitir el acceso mediante las credenciales corporativas proporcionadas por TurbineH.| `../prototipos/UI-01-inicio-sesion.png` |
@@ -57,6 +60,8 @@ Las capturas incluidas en este documento representan la distribución de escrito
 - El acceso del Lector está limitado a los clientes y facturas que tenga asignados. Las operaciones disponibles también dependen de sus permisos.
 - Las pantallas incluyen datos ficticios de demostración. Las cifras, nombres, fechas y registros que aparecen en las capturas no representan datos reales de producción.
 
+---
+
 ## 3. Modelo de navegación
 
 El acceso comienza en UI-01. Tras validar las credenciales, el sistema permite acceder a las opciones correspondientes al rol del usuario.
@@ -69,14 +74,9 @@ El Lector no puede acceder al Dashboard. Su navegación se limita a los clientes
 
 **Diagrama de navegación:**
 
-<figure>
-<img src="../diagrams/modelo_navegacion.png"
-alt="Modelo de navegación de Leoncitos" />
-<figcaption aria-hidden="true">Modelo de navegación de
-Leoncitos</figcaption>
-</figure>
+![Modelo de navegación](../diagramas/modelo_navegacion.png)
 
-**Fuente editable:** [navegacion.puml](../sources/navegacion.puml)
+**Fuente editable:** [modelo_navegacion.puml](../fuentes/modelo_navegacion.puml)
 
 ### Transiciones y restricciones principales
 
@@ -90,6 +90,8 @@ Leoncitos</figcaption>
 - **Documentación:** el usuario puede cambiar de apartado mediante el índice y los controles anterior/siguiente de UI-09.
 - **Configuración global:** desde UI-10 se pueden cancelar los cambios, restaurar los valores predeterminados o guardar/aplicar la nueva configuración. Si falla la actualización, se recupera la configuración anterior.
 
+---
+
 ## 4. Especificación de pantallas
 
 ### UI-01 — Inicio de sesión
@@ -101,11 +103,7 @@ Leoncitos</figcaption>
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-01-inicio-sesion.png"
-alt="Inicio de sesión" />
-<figcaption aria-hidden="true">Inicio de sesión</figcaption>
-</figure>
+![UI-01](../prototipos/UI-01_Inicio_de_sesión.png)
 
 | Elemento de interfaz| Datos mostrados/introducidos| Acción o comportamiento | Validación / feedback|
 |-----------------------------------------|------------------------------------------------------------------------|----------------------------------------------------------------------|--------------------------------------------------------------------------------------|
@@ -132,10 +130,7 @@ alt="Inicio de sesión" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-02-dashboard.png" alt="Panel principal" />
-<figcaption aria-hidden="true">Panel principal</figcaption>
-</figure>
+![UI-02](../prototipos/UI-02_Panel_principal_(Dashboard).png)
 
 | Elemento de interfaz| Datos mostrados/introducidos| Acción o comportamiento | Validación / feedback|
 |------------------------------------|------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|----------------------------------------------------------------------------|
@@ -175,29 +170,13 @@ alt="Inicio de sesión" />
 
 **Bocetos:**
 
-<figure>
-<img src="../prototipos/UI-03-gestion-clientes.png"
-alt="Listado de clientes" />
-<figcaption aria-hidden="true">Listado de clientes</figcaption>
-</figure>
+![UI-03A](../prototipos/UI-03_Gestión_de_clientes.png)
 
-<figure>
-<img src="../prototipos/UI-03-alta-edicion-cliente.png"
-alt="Alta y edición de cliente" />
-<figcaption aria-hidden="true">Alta y edición de cliente</figcaption>
-</figure>
+![UI-03B](../prototipos/UI-03_Alta_y_edición_de_cliente.png)
 
-<figure>
-<img src="../prototipos/UI-03-importacion-csv-correcta.png"
-alt="Importación CSV correcta" />
-<figcaption aria-hidden="true">Importación CSV correcta</figcaption>
-</figure>
+![UI-03C](../prototipos/UI-03_Importación_CSV_(Formato_correcto).png)
 
-<figure>
-<img src="../prototipos/UI-03-importacion-csv-errores.png"
-alt="Importación CSV con errores" />
-<figcaption aria-hidden="true">Importación CSV con errores</figcaption>
-</figure>
+![UI-03D](../prototipos/UI-03_Importación_CSV_(Errores).png)
 
 | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 |----------------------------------------|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
@@ -240,11 +219,7 @@ alt="Importación CSV con errores" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-04-historial-facturas.png"
-alt="Historial de facturas" />
-<figcaption aria-hidden="true">Historial de facturas</figcaption>
-</figure>
+![UI-04](../prototipos/UI-04_Historial_de_facturas.png)
 
 | Elemento de interfaz | Datos mostrados/introducidos  | Acción o comportamiento | Validación / feedback |
 |----------------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------|---------------------------------------------------------------------|
@@ -279,11 +254,7 @@ alt="Historial de facturas" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-05-generacion-facturas.png"
-alt="Generación de facturas" />
-<figcaption aria-hidden="true">Generación de facturas</figcaption>
-</figure>
+![UI-05](../prototipos/UI-05_Generación_de_facturas.png)
 
 | Elemento de interfaz| Datos mostrados/introducidos| Acción o comportamiento| Validación / feedback|
 |---------------------------------------------------|-------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------------------------------------------------------------|
@@ -325,11 +296,7 @@ alt="Generación de facturas" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-06-preferencias-pago.png"
-alt="Preferencias de pago" />
-<figcaption aria-hidden="true">Preferencias de pago</figcaption>
-</figure>
+![UI-06](../prototipos/UI-06_Preferencias_de_pago.png)
 
 | Elemento de interfaz| Datos mostrados/introducidos| Acción o comportamiento| Validación / feedback|
 |----------------------------------------|---------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -362,11 +329,7 @@ alt="Preferencias de pago" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-07-gestion-usuarios.png"
-alt="Gestión de usuarios" />
-<figcaption aria-hidden="true">Gestión de usuarios</figcaption>
-</figure>
+![UI-07](../prototipos/UI-07_Gestión_de_usuarios.png)
 
 | Elemento de interfaz| Datos mostrados/introducidos| Acción o comportamiento| Validación / feedback|
 |----------------------------------------|---------------------------------------------------------------------------|----------------------------------------------------------------------|---------------------------------------------------------------|
@@ -402,11 +365,7 @@ alt="Gestión de usuarios" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-08-historial-modificaciones.png"
-alt="Historial de modificaciones" />
-<figcaption aria-hidden="true">Historial de modificaciones</figcaption>
-</figure>
+![UI-08](../prototipos/UI-08_Historial_de_modificaciones.png)
 
 | Elemento de interfaz| Datos mostrados/introducidos| Acción o comportamiento| Validación / feedback|
 |-----------------------------------|----------------------------------------------------------------------|--------------------------------------------------------|----------------------------------------------------|
@@ -438,11 +397,7 @@ alt="Historial de modificaciones" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-09-documentacion-ayuda.png"
-alt="Documentación y ayuda" />
-<figcaption aria-hidden="true">Documentación y ayuda</figcaption>
-</figure>
+![UI-09](../prototipos/UI-09_Documentación_y_ayuda.png)
 
 | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback |
 |----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|----------------------------------------------------------------------------|
@@ -472,11 +427,7 @@ alt="Documentación y ayuda" />
 
 **Boceto:**
 
-<figure>
-<img src="../prototipos/UI-10-configuracion-global.png"
-alt="Configuración global" />
-<figcaption aria-hidden="true">Configuración global</figcaption>
-</figure>
+![UI-10](../prototipos/UI-10_Configuración_global.png)
 
 | Elemento de interfaz | Datos mostrados/introducidos | Acción o comportamiento | Validación / feedback  |
 |-----------------------------------|-----------------------------------------------------------|-----------------------------------------------------------|-------------------------------------------------------------------------------|
@@ -504,6 +455,7 @@ diseño mostrado incluye parámetros de pagos, avisos de impago, serie de
 factura, idioma y conservación de datos; no se añaden otros apartados de
 configuración que no aparezcan en la pantalla.
 
+---
 
 ## 5. Decisiones de usabilidad y accesibilidad
 
@@ -516,6 +468,8 @@ configuración que no aparezcan en la pantalla.
 | Accesibilidad | Se utiliza texto legible sobre fondos oscuros, etiquetas descriptivas y estados identificados mediante texto y color. La implementación debe conservar contraste suficiente y permitir el uso de los controles en distintos tamaños de pantalla. | Todas |
 
 Estas decisiones se relacionan con los requisitos de usabilidad, portabilidad, rendimiento y seguridad establecidos para el sistema. [NFR-01, NFR-02, NFR-03, NFR-04, NFR-05, NFR-06 y NFR-10]
+
+---
 
 ## 6. Coherencia con el diseño del sistema
 
@@ -594,6 +548,7 @@ El sistema contempla las siguientes comunicaciones de cobro:
 
 Esta interfaz permitirá que otros sistemas consulten información sobre los pagos pendientes sin acceder directamente a la aplicación.
 
+---
 
 ## 7. Revisión del diseño
 
