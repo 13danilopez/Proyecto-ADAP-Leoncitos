@@ -1,0 +1,102 @@
+@startuml
+title Modelo de navegación completo de Leoncitos
+
+left to right direction
+
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam defaultFontSize 11
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam ArrowColor #3978C6
+skinparam ArrowFontSize 10
+skinparam rectangle {
+  BackgroundColor #F7F9FC
+  BorderColor #3978C6
+  FontColor #202633
+  RoundCorner 12
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #AAB8C8
+  FontColor #202633
+}
+
+actor "Usuario" as Usuario
+
+package "Acceso y sesión" {
+  rectangle "UI-01\nInicio de sesión" as Login
+  rectangle "Sesión iniciada\nEl sistema identifica el rol" as Sesion
+  rectangle "Acceso denegado\nEl Lector no puede acceder\nal Dashboard (UI-02)" as Denegado
+}
+
+package "Navegación y gestión comercial" {
+  rectangle "UI-02\nDashboard\n\nAcceso: Administrador /\nSuperAdministrador" as Dashboard
+
+  rectangle "UI-03\nGestión de clientes\n\nConsultar clientes asignados (Lector)\nAlta, edición y baja\nImportar clientes desde CSV" as Clientes
+
+  rectangle "UI-04\nHistorial de facturas\n\nConsultar y filtrar facturas\nVer detalle y descargar PDF\nConsultar estado de pago\nLector: solo facturas asignadas" as Facturas
+
+  rectangle "UI-05\nGeneración de facturas\n\nSeleccionar cliente y completar datos\nGuardar borrador o emitir factura\nRectificativa: seleccionar factura original\nExtraordinaria: aprobación previa" as Generacion
+
+  rectangle "UI-06\nPreferencias de pago\n\nConsultar preferencia actual\nRegistrar cambios pendientes\nSi requiere revisión: aprobación\ny notificación interna" as Preferencias
+}
+
+package "Administración, soporte y configuración" {
+  rectangle "UI-07\nGestión de usuarios\n\nCrear y modificar usuarios\nAsignar clientes al Lector\nActivar o desactivar cuentas\nAcceso: Administrador / SuperAdministrador" as Usuarios
+
+  rectangle "UI-08\nHistorial de modificaciones\n\nConsultar actividad registrada\nFiltrar por usuario y fechas\nVer detalle del registro\nAcceso: Administrador / SuperAdministrador" as Historial
+
+  rectangle "UI-09\nDocumentación y ayuda\n\nBuscar y navegar por los apartados\nConsultar el contenido de ayuda\nDisponible para usuarios autenticados" as Documentacion
+
+  rectangle "UI-10\nConfiguración global\n\nModificar plazo de pago, avisos,\nserie de factura, idioma y retención\nGuardar y aplicar o restaurar valores\nSolo SuperAdministrador\nSi falla: recuperar configuración\noriginal y reactivar el sistema" as Configuracion
+}
+
+' Acceso y autenticación
+Usuario --> Login : Acceder
+Login --> Login : Credenciales incorrectas\nMostrar error
+Login --> Sesion : Credenciales correctas
+Sesion --> Dashboard : Administrador /\nSuperAdministrador
+Sesion --> Denegado : Lector intenta abrir\nel Dashboard
+Denegado --> Sesion : Volver
+
+' Accesos disponibles para el Lector y documentación
+Sesion --> Clientes : Lector\nClientes asignados
+Sesion --> Facturas : Lector\nFacturas asignadas
+Sesion --> Documentacion : Todos los usuarios\nautenticados
+
+' Navegación desde el Dashboard
+Dashboard --> Clientes : CU-08
+Dashboard --> Facturas : CU-02
+Dashboard --> Usuarios : CU-07
+Dashboard --> Historial : CU-09
+Dashboard --> Documentacion : CU-05
+Dashboard --> Configuracion : CU-10\nSolo SuperAdministrador
+
+' Relaciones entre las funciones comerciales
+Clientes --> Generacion : CU-03\nAbrir generador desde\nla ficha del cliente
+Clientes --> Preferencias : CU-04
+
+' Operaciones realizadas dentro de cada interfaz
+Clientes --> Clientes : Alta / edición / baja\nImportación CSV
+Facturas --> Facturas : Filtrar / seleccionar\nConsultar detalle / PDF\nConsultar estado de pago
+Generacion --> Generacion : Guardar borrador\nEmitir factura\nSolicitar aprobación si procede
+Preferencias --> Preferencias : Consultar y editar\nRegistrar cambio pendiente
+Usuarios --> Usuarios : Crear / modificar usuario\nAsignar clientes\nActivar / desactivar
+Historial --> Historial : Filtrar por usuario y fechas\nConsultar detalle del registro
+Documentacion --> Documentacion : Buscar y navegar\npor apartados
+Configuracion --> Configuracion : Actualizar parámetros\nGuardar y aplicar / cancelar\nRestaurar valores predeterminados\nSi hay error, recuperar valores originales
+
+' Ayuda de distribución para mantener el modelo compacto y legible
+Login -[hidden]right-> Sesion
+Sesion -[hidden]right-> Dashboard
+Dashboard -[hidden]down-> Clientes
+Clientes -[hidden]right-> Facturas
+Facturas -[hidden]right-> Generacion
+Generacion -[hidden]right-> Preferencias
+Usuarios -[hidden]right-> Historial
+Historial -[hidden]right-> Documentacion
+Documentacion -[hidden]right-> Configuracion
+
+@enduml
