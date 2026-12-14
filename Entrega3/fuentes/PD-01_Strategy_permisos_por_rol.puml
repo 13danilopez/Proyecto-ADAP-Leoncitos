@@ -1,0 +1,41 @@
+@startuml
+title PD-01 — Strategy: permisos delegados en el Rol (ejemplo: puedeGestionarUsuarios())
+
+actor "Ana" as Ana
+actor "SuperAdmin" as SA
+participant "LeoncitosManager" as M
+participant "ana : Usuario" as U
+participant "rolActual : Lector" as L
+participant "nuevoRol : Administrador" as A
+
+== 1. Consulta con rol Lector ==
+Ana -> M : listarUsuarios()
+M -> U : puedeGestionarUsuarios()
+U -> L : puedeGestionarUsuarios()
+note right of L
+  Regla propia de Lector.
+  Usuario no contiene ningún if/switch por rol.
+end note
+L --> U : false
+U --> M : false
+M --> Ana : mostrarError("Acceso denegado")
+
+== 2. Cambio de rol en ejecución ==
+SA -> M : modificarUsuario(ana, nuevoRol)
+M -> U : cambiarRol(nuevoRol)
+note over U, A
+  Usuario solo sustituye su referencia a Rol.
+  Su código no cambia.
+end note
+destroy L
+
+== 3. Misma consulta con el nuevo rol ==
+Ana -> M : listarUsuarios()
+M -> U : puedeGestionarUsuarios()
+U -> A : puedeGestionarUsuarios()
+A --> U : true
+U --> M : true
+M --> Ana : mostrarListadoUsuarios()
+
+@endumlUsuario" as U
+participant "rolActual : Lector

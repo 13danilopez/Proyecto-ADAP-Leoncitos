@@ -1,0 +1,42 @@
+@startuml
+title PD-03 — Singleton: una única ConfiguracionGlobal (ejemplo: cambiar plazoPagoDiasDefecto)
+
+actor "SuperAdmin" as SA
+participant "LeoncitosManager" as M
+participant "ConfiguracionGlobal\n<<Singleton>>" as CG
+
+== 1. Se modifica la configuración ==
+SA -> M : actualizarConfiguracionGlobal(plazoPagoDiasDefecto = 10)
+M -> CG : getInstance()
+note right of CG
+  Primera llamada: carga la fila id_configuracion = 1
+  y crea la instancia. Llamadas posteriores: devuelven esa misma instancia.
+  El constructor es privado, no se puede crear otra.
+end note
+CG --> M : instancia
+M -> M : pausarAccionesSistema()
+M -> CG : aplicarCambios()
+alt Error al actualizar
+  CG --> M : error
+  M -> CG : restaurarValoresPredeterminados()
+  M -> M : rehabilitarSistema()
+  M --> SA : notificarError()
+else Actualización correcta
+  CG --> M : ok
+  M -> M : rehabilitarSistema()
+  M --> SA : confirmarActualizacion()
+end
+
+== 2. Otros casos de uso leen la misma instancia ==
+M -> M : generarFacturas()
+M -> CG : getInstance()
+CG --> M : misma instancia\n(plazoPagoDiasDefecto = 10)
+M -> M : enviarNotificacionesCobro()
+M -> CG : getInstance()
+CG --> M : misma instancia\n(idiomaPrincipal, diasAvisoImpago)
+note over M, CG
+  Ningún caso de uso usa valores distintos:
+  hay un único punto de cambio.
+end note
+
+@enduml

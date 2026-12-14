@@ -1,0 +1,39 @@
+@startuml
+title PD-02 — Facade: darAltaCliente(datos) a través de LeoncitosManager
+
+actor "Personal autorizado\n(Admin / SuperAdmin)" as P
+participant "LeoncitosManager\n<<Facade>>" as M
+box "Subsistemas (la interfaz de usuario no los conoce)" #EEF3FA
+  participant "ObjUsuario : Usuario" as U
+  participant "nuevoCliente : Cliente" as C
+  participant "NotificacionInterna" as N
+  participant "LogActividad" as L
+end box
+
+P -> M : darAltaCliente(datos)
+note right of P
+  Única llamada de la interfaz.
+  El orden de validación, creación,
+  registro y notificación lo decide la fachada.
+end note
+
+M -> U : puedeGestionarClientes()
+alt Sin permiso [false]
+  U --> M : false
+  M -> L : registrarAccion()
+  M --> P : mostrarError("Acceso denegado")
+else Con permiso [true]
+  U --> M : true
+  create C
+  M -> C : crearCliente(datos)
+  alt Error al guardar en BD
+    M -> N : crear()
+    M -> L : registrarAccion()
+    M --> P : mostrarError("Operación cancelada")
+  else Guardado correcto
+    M -> L : registrarAccion()
+    M --> P : confirmarGuardado()
+  end
+end
+
+@enduml

@@ -77,7 +77,7 @@ interface Rol {
 3. Cada clase concreta de `Rol` responde con sus propias reglas, sin consultar ninguna tabla. La matriz de abajo solo resume esas respuestas.
 4. Por ejemplo, si el rol es `Administrador`, devuelve `true`; si es `Lector`, devuelve `false`.
 
-![CU-07](../../Entrega2-actualizada/diagramas/secuencias/CU-07.png)
+![Ejemplo PD-01](../diagramas/PD-01_Strategy_permisos_por_rol.png)
 
 [ * ] Si un `SuperAdministrador` cambia el rol de otro usuario mediante `cambiarRol()`, las siguientes consultas de ese usuario usan el nuevo rol, sin modificar `Usuario`.
 
@@ -154,7 +154,7 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 3. Si falla el guardado en la base de datos, crea una `NotificacionInterna` de error, registra el fallo en `LogActividad` y cancela la operación.
 4. Si el guardado es correcto, registra la operación en `LogActividad` y confirma el resultado.
 
-![CU-08](../../Entrega2-actualizada/diagramas/secuencias/CU-08.png)
+![Ejemplo PD-02](../diagramas/PD-02_Facade_alta_de_cliente.png)
 
 [ * ] Observar que el cliente externo no necesita conocer ninguna de las clases con las que se interactúa ni el orden de las operaciones.
 
@@ -215,7 +215,7 @@ LeoncitosManager "1" *-- "1" ConfiguracionGlobal
 2. Todos los casos de uso posteriores consultan la misma `ConfiguracionGlobal`.
 3. Del mismo modo, métodos como `generarFacturas()` y `enviarNotificacionesCobro()` usan el mismo idioma y los mismos días de aviso.
 
-![CU-10](../../Entrega2-actualizada/diagramas/secuencias/CU-10.png)
+![Ejemplo PD-03](../diagramas/PD-03_Singleton_configuracion_global.png)
 
 **Consecuencias:**
 - ***Beneficios***: se garantiza consistencia global y un punto único de cambio.
