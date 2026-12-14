@@ -2,6 +2,8 @@
 
 **Aplicación:** Leoncitos (TurbineH - Gestión) · **Equipo:** Leoncitos · **Versión:** 1.0 (14/12/2026)
 
+---
+
 ## 1. Introducción
 
 Leoncitos es la plataforma interna de TurbineH para gestionar clientes, facturas, cobros y usuarios. La usa el personal de TurbineH; los clientes no acceden a ella.
@@ -22,6 +24,8 @@ Este manual describe el diseño de la aplicación a partir de sus bocetos; todav
 | Consultar la ayuda | Sí | Sí | Sí |
 | Cambiar la configuración global | No | No | Sí |
 
+---
+
 ## 2. Primer acceso
 
 **Necesitas:** un ordenador, tableta o móvil, y las credenciales que te proporcione el administrador. No existe registro público. Los bocetos muestran la versión de escritorio.
@@ -31,7 +35,7 @@ Este manual describe el diseño de la aplicación a partir de sus bocetos; todav
 3. En **Contraseña**, escribe tu contraseña. Con el icono del ojo puedes mostrarla u ocultarla.
 4. Pulsa **Iniciar sesión**.
 
-![Pantalla de inicio de sesión](/Entrega3/prototipos/UI-01_Inicio_de_sesión.png)
+![Pantalla de inicio de sesión](../prototipos/UI-01_Inicio_de_sesión.png)
 
 **Resultado esperado:** entras en la aplicación y ves las opciones que permite tu rol.
 
@@ -40,9 +44,11 @@ Este manual describe el diseño de la aplicación a partir de sus bocetos; todav
 - «Usuario o contraseña incorrectos»: revisa los datos y vuelve a intentarlo.
 - Correo no permitido: usa tu correo corporativo autorizado. Si no tienes, pídelo al administrador.
 
+---
+
 ## 3. Visión general de la interfaz
 
-![Dashboard](/Entrega3/prototipos/UI-02_Panel_principal_(Dashboard).png)
+![Dashboard](../prototipos/UI-02_Panel_principal_(Dashboard).png)
 
 - Menú principal (izquierda): Dashboard, Clientes, Facturas, Cobros, Usuarios, Historial de modificaciones, Documentación y Configuración global. Solo puedes usar las opciones de tu rol.
 - Buscador (arriba): localiza información relacionada con la pantalla en la que estás.
@@ -53,6 +59,8 @@ Este manual describe el diseño de la aplicación a partir de sus bocetos; todav
 Los estados se muestran siempre con texto y color (por ejemplo, Pagada, Pendiente o Vencida).
 
 La opción **Cobros** no tiene todavía una pantalla propia en el diseño. Para comprobar un pago, sigue el apartado 4.6.
+
+---
 
 ## 4. Operaciones principales
 
@@ -70,7 +78,7 @@ La opción **Cobros** no tiene todavía una pantalla propia en el diseño. Para 
 2. Busca por nombre comercial o NIF, o usa el filtro **Estado**.
 3. En la fila del cliente, pulsa el icono del ojo para consultarlo.
 
-![Directorio de clientes](/Entrega3/prototipos/UI-03_Gestión_de_clientes.png)
+![Directorio de clientes](../prototipos/UI-03_Gestión_de_clientes.png)
 
 Iconos de cada fila: ojo (consultar), lápiz (editar), persona con «+» (asignar) y círculo tachado (dar de baja). Solo se activan los que permite tu rol.
 
@@ -92,7 +100,7 @@ Iconos de cada fila: ojo (consultar), lápiz (editar), persona con «+» (asigna
 4. Indica el contacto principal, su correo y su teléfono. Usa **+ Añadir contacto** si hay más.
 5. Pulsa **Guardar cliente**.
 
-![Formulario de cliente](/Entrega3/prototipos/UI-03_Alta_y_edición_de_cliente.png)
+![Formulario de cliente](../prototipos/UI-03_Alta_y_edición_de_cliente.png)
 
 **Resultado esperado:** se confirma el guardado y el directorio muestra los datos actualizados.
 
@@ -111,13 +119,13 @@ Iconos de cada fila: ojo (consultar), lápiz (editar), persona con «+» (asigna
 3. Revisa la validación: registros detectados, NIF duplicados y errores.
 4. Si aparece **Formato correcto**, pulsa **Importar [n] clientes**.
 
-![Importación correcta](/Entrega3/prototipos/UI-03_Importación_CSV_(Formato_correcto).png)
+![Importación correcta](../prototipos/UI-03_Importación_CSV_(Formato_correcto).png)
 
 **Resultado esperado:** los clientes del archivo pasan al directorio.
 
 **Si algo sale mal:** se indica cada fila con error (por ejemplo, NIF duplicado, nombre comercial ausente o fecha no válida). Pulsa **Descargar errores**, corrige el archivo y vuelve a cargarlo con **Seleccionar otro archivo**.
 
-![Importación con errores](/Entrega3/prototipos/UI-03_Importación_CSV_(Errores).png)
+![Importación con errores](../prototipos/UI-03_Importación_CSV_(Errores).png)
 
 ### 4.4. Dar de baja un cliente
 
@@ -146,7 +154,7 @@ Iconos de cada fila: ojo (consultar), lápiz (editar), persona con «+» (asigna
 2. Filtra por número o cliente, estado (Todas, Pendientes, Pagadas, Vencidas), tipo o fechas.
 3. Pulsa **Detalle** para ver la factura o **PDF** para descargarla.
 
-![Historial de facturas](/Entrega3/prototipos/UI-04_Historial_de_facturas.png)
+![Historial de facturas](../prototipos/UI-04_Historial_de_facturas.png)
 
 **Resultado esperado:** ves la factura u obtienes su PDF. Usa las flechas inferiores para cambiar de página.
 
@@ -183,7 +191,7 @@ Iconos de cada fila: ojo (consultar), lápiz (editar), persona con «+» (asigna
 6. Comprueba el **Resumen de emisión**.
 7. Pulsa **Guardar borrador** o **Emitir**. El diseño todavía no tiene una pantalla para recuperar borradores.
 
-![Generación de facturas](/Entrega3/prototipos/UI-05_Generación_de_facturas.png)
+![Generación de facturas](../prototipos/UI-05_Generación_de_facturas.png)
 
 **Resultado esperado:** al emitir se asigna el número, la factura aparece en el historial y se envía al cliente la notificación de cobro con el PDF. No hay desglose de impuestos.
 
@@ -207,7 +215,7 @@ Iconos de cada fila: ojo (consultar), lápiz (editar), persona con «+» (asigna
 3. Escribe la nueva preferencia en **Editar preferencia de pago**.
 4. Pulsa **Guardar cambios**.
 
-![Preferencias de pago](/Entrega3/prototipos/UI-06_Preferencias_de_pago.png)
+![Preferencias de pago](../prototipos/UI-06_Preferencias_de_pago.png)
 
 **Resultado esperado:** estado **Guardado**. Si el cambio requiere revisión, aparece **Aprobación pendiente** y se avisa internamente.
 
@@ -249,7 +257,7 @@ Iconos de cada fila: ojo (consultar), lápiz (editar), persona con «+» (asigna
 
 Para retirar el acceso, pulsa **Desactivar** en la fila de la cuenta.
 
-![Gestión de usuarios](/Entrega3/prototipos/UI-07_Gestión_de_usuarios.png)
+![Gestión de usuarios](../prototipos/UI-07_Gestión_de_usuarios.png)
 
 **Resultado esperado:** estado **Guardado** y el listado actualizado. La operación queda registrada.
 
@@ -268,7 +276,7 @@ Para retirar el acceso, pulsa **Desactivar** en la fila de la cuenta.
 3. Pulsa **Aplicar**. Con **Limpiar** quitas los filtros.
 4. Selecciona una fila para ver su detalle.
 
-![Historial de modificaciones](/Entrega3/prototipos/UI-08_Historial_de_modificaciones.png)
+![Historial de modificaciones](../prototipos/UI-08_Historial_de_modificaciones.png)
 
 **Resultado esperado:** ves quién hizo cada operación, cuándo y sobre qué.
 
@@ -291,7 +299,7 @@ Para retirar el acceso, pulsa **Desactivar** en la fila de la cuenta.
 
 **Restaurar predeterminados** recupera los valores por defecto del sistema; **Cancelar** descarta los cambios.
 
-![Configuración global](/Entrega3/prototipos/UI-10_Configuración_global.png)
+![Configuración global](../prototipos/UI-10_Configuración_global.png)
 
 **Resultado esperado:** **Aplicando** y después **Éxito**.
 
@@ -309,24 +317,28 @@ Para retirar el acceso, pulsa **Desactivar** en la fila de la cuenta.
 2. Elige un apartado del índice o usa el buscador.
 3. Avanza con **Anterior** y **Siguiente**.
 
-![Documentación y ayuda](/Entrega3/prototipos/UI-09_Documentación_y_ayuda.png)
+![Documentación y ayuda](../prototipos/UI-09_Documentación_y_ayuda.png)
 
 **Resultado esperado:** ves el contenido del apartado. En el boceto, los textos están pendientes de completar.
 
 **Si algo sale mal:** con **Apartado no disponible**, elige otro. Con **Error de carga**, reintenta.
 
+---
+
 ## 5. Problemas frecuentes y ayuda
 
-| Problema | Qué puedes hacer |
-|---|---|
-| No puedo iniciar sesión | Revisa correo y contraseña. Si continúa, contacta con el administrador. |
-| No veo una opción o pantalla | Depende de tu rol. Consulta la tabla del apartado 1. |
+| Problema                          | Qué puedes hacer                                                                   |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| No puedo iniciar sesión           | Revisa correo y contraseña. Si continúa, contacta con el administrador.            |
+| No veo una opción o pantalla      | Depende de tu rol. Consulta la tabla del apartado 1.                               |
 | No encuentro un cliente o factura | Revisa búsqueda y filtros. Si eres Lector, comprueba que el cliente esté asignado. |
-| El CSV no se importa | Descarga los errores, corrige las filas indicadas y vuelve a cargarlo. |
-| No puedo dar de baja un cliente | Comprueba si tiene importes pendientes. |
-| La factura no se emite | Revisa si está pendiente de aprobación, rechazada o si te faltan permisos. |
-| La configuración no se aplica | El sistema recupera la anterior. Revisa los valores y reintenta. |
-| Tengo dudas de uso | Entra en **Documentación**. |
+| El CSV no se importa              | Descarga los errores, corrige las filas indicadas y vuelve a cargarlo.             |
+| No puedo dar de baja un cliente   | Comprueba si tiene importes pendientes.                                            |
+| La factura no se emite            | Revisa si está pendiente de aprobación, rechazada o si te faltan permisos.         |
+| La configuración no se aplica     | El sistema recupera la anterior. Revisa los valores y reintenta.                   |
+| Tengo dudas de uso                | Entra en **Documentación**.                                                        |
+
+---
 
 ## 6. Cobertura (anexo técnico breve)
 

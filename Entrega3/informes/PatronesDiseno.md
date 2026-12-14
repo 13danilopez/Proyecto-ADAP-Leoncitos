@@ -1,6 +1,6 @@
 # Patrones de diseño
 
-**Equipo:** Leoncitos · **Versión:** [versión]
+**Equipo:** Leoncitos · **Versión:** 1.0
 
 ---
 
