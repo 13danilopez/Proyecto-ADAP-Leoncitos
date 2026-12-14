@@ -50,11 +50,11 @@
 | Correción del informe scrum de la entrega 2            | Luis y Daniel D.   | Entrega 2 actualizada | Alta      | informe   | Habia que corregir datos faltantes en el informe Scrum y revisar anotaciones del profesorado                       |
 | Actualización del diagrama de clase	                 | Wail			     | Entrega 2 actualizada | Alta      | diagramas    | Corrección de ciertos apartados del diagrama de clase |
 | Actualizar los 10 diagramas de secuencia                       | Luis              | Entrega 2 actualizada | Alta      | diagramas    | Con la modificación del diagrama de clase hay darle consistencia a todo y corregir los diagramas de secuencia.                   	 |
-| Realizar patrones de dieño                          	 | Daniel L.         | Entrega 3             | Media     | patrones     | Completar y terminar el archivo .md de los patrones de diseño                            |
+| Realizar patrones de dieño                          	 | Daniel L. y Wail        | Entrega 3             | Media     | patrones     | Completar y terminar el archivo .md de los patrones de diseño                            |
 | Realización del diseño de la interfaz                  | Jesús             | Entrega 3             | Media     | interfaz     | Completar y terminar el archivo .md del diseño de interfaz                               |
 | Realización del informe scrum                          | Luis              | Entrega 3             | Media     | informe      | Tener al día el informe scrum con novedades, inconvenientes etc...                         |
 | Realización del manual de usuario                         | Daniel D.              | Entrega 3             | Media     | manual      | Completar y terminar el manual de usuario.                       |
-|Implementación de la interfaz                       | José Javier            | Entrega 3             | Baja     | implementación      | Con el tiempo que sobra  José Javier se encarga de la implementación voluntaria de la interfaz.                       |
+|Implementación de la interfaz                       | José Javier y Jesús            | Entrega 3             | Baja     | implementación      | Con el tiempo que sobra  José Javier y Jesús se encargan de la implementación voluntaria de la interfaz.                       |
 
 
 ## Problemas y riesgos
